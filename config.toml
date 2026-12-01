@@ -1,10 +1,11 @@
 base_url = "https://samtee.uk"
 title = "Sam Larcombe Tee"
-description = "MSci Physics, Cambridge. Computational physics, Python, tutoring."
+description = "Physics graduate (MSci, Cambridge). AI pipelines for medical imaging, scientific computing and reproducible infrastructure."
 
 [extra]
 name = "Sam Larcombe Tee"
-email = "sl2110@cam.ac.uk"
-git_url = "https://git.akhlus.uk"
-source_url = "https://git.akhlus.uk/sam-tee/site"
+email = "sl2110@cantab.ac.uk"
+git_url = "https://git.samtee.party/sam-tee"
+git_label = "git.samtee.party/sam-tee"
+source_url = "https://git.samtee.party/sam-tee/site"
 author = "Sam Larcombe Tee"

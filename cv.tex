@@ -1,0 +1,111 @@
+% Public web CV for samtee.uk (served as static/cv.pdf).
+% Derived from the base CV in ~/Projects/phd/cv.tex, minus the phone number and referee
+% contact details. Keep to 2 pages.
+% Build: nix develop -c latexmk -pdf -outdir="$TMPDIR/cv" cv.tex, then copy cv.pdf to static/.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+% ocgcolorlinks: links show in blue on screen but print in black
+\usepackage[ocgcolorlinks, urlcolor=blue, linkcolor=black]{hyperref}
+\usepackage{parskip}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1.4em}
+
+\newcommand{\repo}[1]{\href{https://git.samtee.party/sam-tee/#1}{\textit{git.samtee.party/sam-tee/#1}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{Sam Larcombe Tee}}\\[4pt]
+  \href{mailto:sl2110@cantab.ac.uk}{sl2110@cantab.ac.uk} \quad$\cdot$\quad
+  \href{https://git.samtee.party/sam-tee}{git.samtee.party/sam-tee}
+\end{center}
+
+\section*{Profile}
+Physics graduate (Cambridge MSci, First Class) with research experience building and validating AI pipelines
+for clinical and 7T brain-tumour MRI. I want to combine my physics background, the rapidly growing capabilities
+of AI, and medical data to build imaging tools that have a direct impact on patients, and I test such pipelines
+against known ground truth rather than trusting review alone.
+
+\section*{Education}
+\textbf{University of Cambridge} \hfill \textit{Oct 2022 -- Jul 2026}\\
+\textit{MSci and BA in Natural Sciences (Physics), integrated four-year Master's}
+\begin{itemize}
+  \item \textbf{MSci: First Class Honours} (73\%, 2026) \quad
+        \textbf{BA: First Class Honours} (72\%, 2025)
+  \item Relevant marks: Master's project 78\%, Medical Physics 77\%, Advanced Quantum Physics 79\%,
+        Research Review 77\%
+\end{itemize}
+
+\section*{Research Experience}
+
+\textbf{Master's Project:} \textit{Part-to-Whole Registration of Pre- and Post-Mortem MRI} \hfill \textit{2025 -- 2026}\\
+Supervised by Dr Ines P.\ Machado (Dept of Oncology) and Arif Jabbar (CRUK Cambridge Institute). Awarded 78\%.
+\repo{reg-project}
+\begin{itemize}
+  \item Located $\sim$10\,mm 7T post-mortem MRI slabs of glioblastoma brains within each patient's
+        multi-sequence clinical MRI (T1, T1c, T2, FLAIR): the first step towards MRI--histology alignment.
+  \item Built an end-to-end, config-driven Python pipeline: DICOM conversion, N4 bias correction,
+        co-registration, skull stripping, segmentation, registration, metrics and visual QC.
+  \item Chained and compared tools: SynthSeg and a pretrained BraTS SwinUNETR (MONAI/PyTorch, GPU), a GMM-MRF
+        model (ANTs Atropos), and prompt-based MedSAM2 foundation-model segmentation.
+  \item Posed registration as optimisation: mutual-information rigid/affine registration (ANTs) and my own
+        soft generalised-Dice optimiser on multi-class label maps (SciPy), over a sliding-window search.
+  \item Explained why each method failed: fixation alters tissue relaxation and contrast, in-vivo models do
+        not transfer to partial ex-vivo tissue (domain shift), and without spatial priors the cost landscape
+        is nearly flat. Recommended acquisition changes and learning-based registration on synthetic slabs.
+  \item Validated my registration optimiser on a synthetic phantom with a known motion.
+  \item Communicated results in a thesis and a conference-style poster.
+\end{itemize}
+
+\textbf{Computing Project:} \textit{Multi-Spin Encoding for Ising Models} \hfill \textit{2025}\\
+\repo{multi-spin-encoding}
+\begin{itemize}
+  \item Monte Carlo simulation (Metropolis--Hastings and Wolff, up to 7D) storing 16 spins per 64-bit integer
+        with bitwise updates: 16$\times$ less memory. Validated against Onsager's exact 2D solution and benchmarked.
+\end{itemize}
+
+\textbf{Research Review:} \textit{Laminar-to-Turbulent Flow Transition} \hfill \textit{2025}\\
+Supervised by Dr Hrvoje Jasak. Awarded 77\%. \repo{fluid-transition-review}
+\begin{itemize}
+  \item Reviewed transition physics and compared two RANS transition models against validation cases.
+\end{itemize}
+
+\section*{Software Engineering}
+\begin{itemize}
+  \item Modular, documented imaging package with validated TOML configuration (pydantic) and public READMEs.
+  \item Git throughout; pinned, reproducible environments with uv and Nix flakes (code, thesis and figures
+        rebuild with one command).
+  \item \href{https://git.samtee.party/sam-tee/dendrix}{dendrix}: one Nix flake defining 8 machines and 25+
+        self-hosted services, with my own Git server and nightly CI pushing builds to a binary cache.
+\end{itemize}
+
+\section*{Technical Skills}
+\begin{itemize}
+  \item \textbf{Programming and ML:} Python (NumPy, SciPy, scikit-learn, matplotlib), PyTorch, MONAI
+  \item \textbf{Medical imaging:} ANTsPy, SimpleITK, nibabel, DICOM/NIfTI; multi-sequence brain MRI;
+        segmentation, registration, image-similarity and overlap metrics
+  \item \textbf{Numerical methods:} optimisation, Monte Carlo simulation, validation against known ground truth
+  \item \textbf{Systems:} Linux and shell scripting, Git, Nix, uv, CI; \LaTeX{}
+  \item \textbf{Agentic AI tools:} coding agents (e.g.\ Claude Code, Codex) in a pair-programming
+        style; built the Master's pipeline this way, with all output
+        reviewed, tested and edited by me, and the use disclosed in the repository
+\end{itemize}
+
+\section*{Teaching and Outreach}
+\textbf{Tutor} \hfill \textit{Freelance, 2022 -- present}
+\begin{itemize}
+  \item A-level physics, chemistry and mathematics; explaining technical ideas to non-specialists.
+\end{itemize}
+\textbf{STEM SMART Mentor} \hfill \textit{Nov 2023 -- Apr 2024}
+\begin{itemize}
+  \item Mentored a group of students applying to university; prepared and delivered slide sessions.
+\end{itemize}
+
+\section*{References}
+Available on request.
+
+\end{document}

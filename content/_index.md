@@ -1,14 +1,16 @@
 +++
 title = "Sam Larcombe Tee"
-description = "MSci Physics student at Cambridge — computational physics, Python, tutoring."
+description = "Physics graduate (MSci, Cambridge, First Class). AI pipelines for medical imaging, scientific computing and reproducible infrastructure."
 template = "index.html"
 +++
 
-I am a **MSci Physics student at the University of Cambridge** (2022–present),
-with **First Class Honours (72%)** in the BA component.
+I am a **physics graduate of the University of Cambridge** (MSci and BA in
+Natural Sciences, 2022–26), with **First Class Honours** in both the MSci (73%)
+and the BA (72%).
 
-My interests span **computational physics and fluid dynamics** — from reviewing
-laminar-to-turbulent transition and CFD modelling, to implementing
-**multi-spin encoding for Ising models** — alongside **scientific Python
-(numpy/scipy/matplotlib)**, **Linux**, **Git / self-hosting**, and
-**STEM education and tutoring**.
+For my Master's project I built and validated **AI pipelines for clinical and
+7T brain-tumour MRI**. I want to combine my physics background, the fast-growing
+capabilities of AI and medical data to build imaging tools that help patients
+directly, and I test such pipelines against **known ground truth** rather than
+trusting review alone. I also enjoy **scientific Python**, **Monte Carlo
+simulation**, **Nix and self-hosting**, and **teaching**.

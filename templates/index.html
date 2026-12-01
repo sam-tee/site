@@ -13,21 +13,24 @@
 </section>
 <section class="block divided" id="work">
 <h2 class="eyebrow">02 · Selected work</h2>
-<h2><span class="roman">I.</span><a class="worklink" href="{{ get_url(path='@/projects/flow.md') }}">Where orderly flow becomes turbulence <span class="arr" aria-hidden="true">→</span></a></h2>
-<p><em>Research review · Fluid dynamics.</em> A review of the literature on the physics of laminar-to-turbulent transition, and the CFD models used to simulate it.</p>
+<h2><span class="roman">I.</span><a class="worklink" href="{{ get_url(path='@/projects/reg.md') }}">Finding a slab inside a whole brain <span class="arr" aria-hidden="true">→</span></a></h2>
+<p><em>Master's project · Medical imaging.</em> An end-to-end Python pipeline to locate 7T post-mortem MRI slabs of glioblastoma brains within each patient's clinical MRI, comparing intensity- and segmentation-based registration, and explaining why each failed.</p>
 <h2><span class="roman">II.</span><a class="worklink" href="{{ get_url(path='@/projects/ising.md') }}">Encoding many spins, considering every bit <span class="arr" aria-hidden="true">→</span></a></h2>
-<p><em>Computing project · Statistical physics.</em> Implemented and tested multi-spin encoding techniques for Ising models, focusing on memory use and computational performance.</p>
-<p>Scientific computing in Python (numpy, scipy, matplotlib), on Linux with Git.</p>
+<p><em>Computing project · Statistical physics.</em> Monte Carlo simulation of the Ising model with 16 spins per 64-bit integer and bitwise updates: 16× less memory, checked against Onsager's exact solution.</p>
+<h2><span class="roman">III.</span><a class="worklink" href="{{ get_url(path='@/projects/flow.md') }}">Where orderly flow becomes turbulence <span class="arr" aria-hidden="true">→</span></a></h2>
+<p><em>Research review · Fluid dynamics.</em> The physics of laminar-to-turbulent transition, and a comparison of two RANS transition models against validation cases.</p>
+<h2><span class="roman">IV.</span><a class="worklink" href="{{ get_url(path='@/projects/dendrix.md') }}">One flake for every machine <span class="arr" aria-hidden="true">→</span></a></h2>
+<p><em>Infrastructure · Nix and self-hosting.</em> A single Nix flake defining 8 machines and 25+ self-hosted services, with my own Git server and nightly CI.</p>
 </section>
 <section class="block divided" id="teaching">
 <h2 class="eyebrow">03 · Teaching</h2>
-<p>Freelance A-level tutor in physics, chemistry and mathematics since 2022; STEM SMART mentor, Nov 2023–Apr 2024.</p>
+<p>Freelance A-level tutor in physics, chemistry and mathematics since 2022, explaining technical ideas to non-specialists. STEM SMART mentor, Nov 2023–Apr 2024: mentored a group of students applying to university and prepared and delivered slide sessions.</p>
 </section>
 <section class="block divided" id="contact">
 <h2 class="eyebrow">04 · Contact</h2>
 <ul>
 <li><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
-<li><a href="{{ config.extra.git_url }}">git.akhlus.uk</a></li>
+<li><a href="{{ config.extra.git_url }}">{{ config.extra.git_label }}</a></li>
 <li><a href="{{ get_url(path='@/cv.md') }}">CV</a> · <a href="{{ get_url(path='cv.pdf') }}">CV PDF</a></li>
 </ul>
 </section>

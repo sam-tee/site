@@ -123,3 +123,6 @@ html[data-theme="light"] .brand:hover .mono{border-color:var(--hl-deep);color:va
 html[data-theme="light"] .cv-dl:hover{background:var(--hl);color:var(--fg-bright);border-color:var(--hl-deep)}
 html[data-theme="light"] :focus-visible{outline-color:var(--hl-deep)}
 @media (prefers-color-scheme: light){html:not([data-theme]) main a,html:not([data-theme]) footer a{color:var(--fg-bright);text-decoration-color:var(--hl-deep);text-decoration-skip-ink:none}html:not([data-theme]) h1.title{color:var(--fg-bright);background:var(--hl)}html:not([data-theme]) .notfound-code{color:var(--fg-bright);background:var(--hl)}html:not([data-theme]) .dropcap::first-letter{color:var(--fg-bright);background:var(--hl)}html:not([data-theme]) .pull{border-left-color:var(--hl)}}
+.prose figure{margin:1.6rem 0}
+.prose figure img{display:block;width:100%;height:auto;background:#fff;padding:.5rem;box-sizing:border-box;border:1px solid var(--border)}
+.prose figcaption{font-family:var(--f-sans);font-size:.8rem;color:var(--muted);margin-top:.5rem}

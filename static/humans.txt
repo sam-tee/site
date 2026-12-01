@@ -1,8 +1,8 @@
 /* TEAM */
 Name: Sam Larcombe Tee
 Site: https://samtee.uk
-Contact: sl2110@cam.ac.uk
-Git: https://git.akhlus.uk
+Contact: sl2110@cantab.ac.uk
+Git: https://git.samtee.party/sam-tee
 
 /* SITE */
 Standards: HTML, CSS

@@ -1,5 +1,5 @@
 +++
 title = "Selected work"
-description = "Project notes and code links."
+description = "Research, coursework and infrastructure, with links to the code."
 sort_by = "weight"
 +++

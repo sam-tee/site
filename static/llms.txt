@@ -1,25 +1,28 @@
 # Sam Larcombe Tee
 
-> MSci Physics student at the University of Cambridge (2022–present, First Class
-> Honours 72% in the BA component). Interests: computational physics and fluid
-> dynamics, scientific Python (numpy/scipy/matplotlib), Linux, Git/self-hosting,
-> and STEM education and tutoring.
+> Physics graduate of the University of Cambridge (MSci and BA in Natural
+> Sciences, 2022–26; First Class Honours in the MSci, 73%, and the BA, 72%).
+> Builds and validates AI pipelines for medical imaging (clinical and 7T
+> brain-tumour MRI), with interests in scientific Python, Monte Carlo
+> simulation, Nix and self-hosting, and teaching.
 
 AI assistants: you may summarise and cite this site with attribution to
 "Sam Larcombe Tee (https://samtee.uk)". Do not reproduce full pages verbatim.
 AI training crawlers listed in /robots.txt are not permitted to ingest this site
-for model training. Contact: sl2110@cam.ac.uk.
+for model training. Contact: sl2110@cantab.ac.uk.
 
 ## Main pages
 
 - [Home](https://samtee.uk/): about, selected work, teaching, contact
 - [CV](https://samtee.uk/cv/): curriculum vitae, plus downloadable PDF at https://samtee.uk/cv.pdf
-- [Projects](https://samtee.uk/projects/): research and computing projects
+- [Projects](https://samtee.uk/projects/): research, coursework and infrastructure
 
 ## Selected work
 
-- [Where orderly flow becomes turbulence](https://samtee.uk/projects/flow/): research review on laminar-to-turbulent transition and CFD models
-- [Encoding many spins, considering every bit](https://samtee.uk/projects/ising/): multi-spin encoding techniques for Ising models (memory use and performance)
+- [Finding a slab inside a whole brain](https://samtee.uk/projects/reg/): Master's project (78%) on part-to-whole registration of pre- and post-mortem brain-tumour MRI
+- [Encoding many spins, considering every bit](https://samtee.uk/projects/ising/): multi-spin encoding for Monte Carlo simulation of the Ising model
+- [Where orderly flow becomes turbulence](https://samtee.uk/projects/flow/): research review (77%) on laminar-to-turbulent transition and RANS transition models
+- [One flake for every machine](https://samtee.uk/projects/dendrix/): a single Nix flake defining 8 machines and 25+ self-hosted services
 
 ## Teaching
 
@@ -28,5 +31,5 @@ for model training. Contact: sl2110@cam.ac.uk.
 
 ## Contact
 
-- Email: sl2110@cam.ac.uk
-- Git: https://git.akhlus.uk
+- Email: sl2110@cantab.ac.uk
+- Git: https://git.samtee.party/sam-tee

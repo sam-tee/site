@@ -20,13 +20,13 @@
         ]);
   in {
     packages = forAll (pkgs: rec {
-      # The deployable site: exactly the contents of ./site.
-      site = pkgs.runCommand "samtee-uk-site" {} "cp -r ${./site} $out";
+      # The deployable site: exactly the contents of ./public.
+      site = pkgs.runCommand "samtee-uk-site" {} "cp -r ${./public} $out";
 
       # What `nix run .` serves: the site with the preview favicon (the same grid in negative) swapped in,
       # so a local tab can't be mistaken for samtee.uk.
       preview = pkgs.runCommand "samtee-uk-preview" {} ''
-        cp -r ${./site} $out
+        cp -r ${./public} $out
         chmod -R u+w $out
         cp ${./assets/favicon-preview.svg} $out/favicon.svg
       '';
@@ -40,25 +40,25 @@
         cp cv.pdf $out/Sam-Larcombe-Tee-CV.pdf
       '';
 
-      # `nix run .#cv` rebuilds the CV and copies it into site/, which is what gets deployed.
+      # `nix run .#cv` rebuilds the CV and copies it into public/, which is what gets deployed.
       cv = pkgs.writeShellApplication {
         name = "samtee-uk-cv";
         text = ''
-          install -m 644 ${cv-pdf}/Sam-Larcombe-Tee-CV.pdf site/Sam-Larcombe-Tee-CV.pdf
-          echo "Wrote site/Sam-Larcombe-Tee-CV.pdf"
+          install -m 644 ${cv-pdf}/Sam-Larcombe-Tee-CV.pdf public/Sam-Larcombe-Tee-CV.pdf
+          echo "Wrote public/Sam-Larcombe-Tee-CV.pdf"
         '';
       };
 
-      # `nix run .#icons` renders the PNGs in site/ from their SVG sources with resvg,
+      # `nix run .#icons` renders the PNGs in public/ from their SVG sources with resvg,
       # using Inter from nixpkgs (not system fonts) so the output is reproducible.
       icons = pkgs.writeShellApplication {
         name = "samtee-uk-icons";
         runtimeInputs = [pkgs.resvg];
         text = ''
           fonts=(--skip-system-fonts --use-font-file ${pkgs.inter}/share/fonts/truetype/Inter.ttc)
-          resvg "''${fonts[@]}" -w 180 -h 180 site/favicon.svg site/apple-touch-icon.png
-          resvg "''${fonts[@]}" -w 1200 -h 630 assets/social-preview.svg site/social-preview.png
-          echo "Wrote site/apple-touch-icon.png and site/social-preview.png"
+          resvg "''${fonts[@]}" -w 180 -h 180 public/favicon.svg public/apple-touch-icon.png
+          resvg "''${fonts[@]}" -w 1200 -h 630 assets/social-preview.svg public/social-preview.png
+          echo "Wrote public/apple-touch-icon.png and public/social-preview.png"
         '';
       };
 

@@ -31,9 +31,10 @@ absolutely (`/fonts/…`, `/favicon.svg`, `/Sam-Larcombe-Tee-CV.pdf`).
 ## CV
 
 `site/cv/` is an HTML version of the CV, and links to `site/Sam-Larcombe-Tee-CV.pdf`. That PDF is built from
-`cv/cv.tex`, which is the base CV (`~/Projects/phd/cv.tex`) with the References section and phone number
-removed. After editing it, run `nix run .#cv` to rebuild the PDF into `site/`. The PDF is committed because
-Cloudflare deploys `site/` as is.
+`cv/cv.tex`, which is the base CV (`~/Projects/phd/cv.tex`) with the References section, phone number and
+supervisor names removed. The HTML version also leaves out marks, which only the PDF gives. After editing
+`cv/cv.tex`, run `nix run .#cv` to rebuild the PDF into `site/`. The PDF is committed because Cloudflare
+deploys `site/` as is.
 
 ## Icons and social preview
 
@@ -76,4 +77,5 @@ secrets.
   injects: same-origin `/cdn-cgi/` scripts such as email obfuscation, the Web Analytics beacon, and the inline
   bot-detection script, which carries a fixed nonce that Cloudflare copies from the header. Inline styles stay
   blocked, so keep all CSS in `style.css` and add no `style=""` attributes or `<style>` blocks.
-- Deliberately left out: the phone number, the photo and the referees. Contact is `sl2110@cantab.ac.uk`.
+- Deliberately left out: the phone number, the photo, the referees and supervisor names. Marks appear only in
+  the CV PDF. Contact is `sl2110@cantab.ac.uk`.

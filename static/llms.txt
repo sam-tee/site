@@ -13,16 +13,15 @@ for model training. Contact: sl2110@cantab.ac.uk.
 
 ## Main pages
 
-- [Home](https://samtee.uk/): about, selected work, teaching, contact
+- [Home](https://samtee.uk/): about, selected work (linking to the code), teaching, contact
 - [CV](https://samtee.uk/cv/): curriculum vitae, plus downloadable PDF at https://samtee.uk/cv.pdf
-- [Projects](https://samtee.uk/projects/): research, coursework and infrastructure
 
 ## Selected work
 
-- [Finding a slab inside a whole brain](https://samtee.uk/projects/reg/): Master's project (78%) on part-to-whole registration of pre- and post-mortem brain-tumour MRI
-- [Encoding many spins, considering every bit](https://samtee.uk/projects/ising/): multi-spin encoding for Monte Carlo simulation of the Ising model
-- [Where orderly flow becomes turbulence](https://samtee.uk/projects/flow/): research review (77%) on laminar-to-turbulent transition and RANS transition models
-- [One flake for every machine](https://samtee.uk/projects/dendrix/): a single Nix flake defining 8 machines and 25+ self-hosted services
+- [Finding a slab inside a whole brain](https://git.samtee.party/sam-tee/reg-project): Master's project (78%) on part-to-whole registration of pre- and post-mortem brain-tumour MRI
+- [Encoding many spins, considering every bit](https://git.samtee.party/sam-tee/multi-spin-encoding): multi-spin encoding for Monte Carlo simulation of the Ising model
+- [Where orderly flow becomes turbulence](https://git.samtee.party/sam-tee/fluid-transition-review): research review (77%) on laminar-to-turbulent transition and RANS transition models
+- [One flake for every machine](https://git.samtee.party/sam-tee/dendrix): a single Nix flake defining 8 machines and 25+ self-hosted services
 
 ## Teaching
 

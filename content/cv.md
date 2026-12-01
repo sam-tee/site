@@ -23,7 +23,7 @@ test such pipelines against known ground truth rather than trusting review alone
 
 ## Research Experience
 
-**Master's Project:** *[Part-to-Whole Registration of Pre- and Post-Mortem MRI](@/projects/reg.md)* — *2025 – 2026*\
+**Master's Project:** *[Part-to-Whole Registration of Pre- and Post-Mortem MRI](https://git.samtee.party/sam-tee/reg-project)* — *2025 – 2026*\
 Supervised by Dr Ines P. Machado (Dept of Oncology) and Arif Jabbar (CRUK
 Cambridge Institute). Awarded 78%.
 
@@ -47,13 +47,13 @@ Cambridge Institute). Awarded 78%.
 - Validated my registration optimiser on a synthetic phantom with a known motion.
 - Communicated results in a thesis and a conference-style poster.
 
-**Computing Project:** *[Multi-Spin Encoding for Ising Models](@/projects/ising.md)* — *2025*
+**Computing Project:** *[Multi-Spin Encoding for Ising Models](https://git.samtee.party/sam-tee/multi-spin-encoding)* — *2025*
 
 - Monte Carlo simulation (Metropolis–Hastings and Wolff, up to 7D) storing 16
   spins per 64-bit integer with bitwise updates: 16× less memory. Validated
   against Onsager's exact 2D solution and benchmarked.
 
-**Research Review:** *[Laminar-to-Turbulent Flow Transition](@/projects/flow.md)* — *2025*\
+**Research Review:** *[Laminar-to-Turbulent Flow Transition](https://git.samtee.party/sam-tee/fluid-transition-review)* — *2025*\
 Supervised by Dr Hrvoje Jasak. Awarded 77%.
 
 - Reviewed transition physics and compared two RANS transition models against
@@ -65,7 +65,7 @@ Supervised by Dr Hrvoje Jasak. Awarded 77%.
   (pydantic) and public READMEs.
 - Git throughout; pinned, reproducible environments with uv and Nix flakes
   (code, thesis and figures rebuild with one command).
-- [dendrix](@/projects/dendrix.md): one Nix flake defining 8 machines and 25+
+- [dendrix](https://git.samtee.party/sam-tee/dendrix): one Nix flake defining 8 machines and 25+
   self-hosted services, with my own Git server and nightly CI pushing builds to
   a binary cache.
 

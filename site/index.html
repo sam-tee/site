@@ -23,113 +23,173 @@
 <meta name="twitter:description" content="Sam Larcombe Tee: physics graduate (MSci, Cambridge) working on AI for medical imaging, scientific computing and reproducible infrastructure.">
 <meta name="twitter:image" content="https://samtee.uk/social-preview.png">
 <meta name="twitter:image:alt" content="A De Stijl grid of thick black lines with red, yellow and blue fields. The name Sam Larcombe Tee is set in heavy black capitals, above the lines “Physics graduate · MSci, Cambridge” and “AI for medical imaging · samtee.uk”.">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f0f0f0">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
-<div class="canvas">
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="cell c-name">
-    <h1>Sam<br>Larcombe<br>Tee</h1>
-  </header>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main">
+      <svg class="glyphs" viewBox="0 0 60 20" aria-hidden="true"><circle class="f-yel" cx="10" cy="10" r="9"/><polygon class="f-red" points="22,19 31,1 40,19"/><rect class="f-blu" x="43" y="2" width="16" height="16"/></svg>
+      <span>Sam Larcombe Tee</span>
+    </a>
+    <div class="top-right">
+      <nav aria-label="Contact">
+        <a href="cv/">CV</a>
+        <a href="mailto:sl2110@cantab.ac.uk" title="sl2110@cantab.ac.uk">Email</a>
+        <a href="https://git.samtee.party/sam-tee" title="git.samtee.party/sam-tee">Git</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <div class="cell field red c-red" aria-hidden="true"></div>
+<main id="main" tabindex="-1">
 
-  <nav class="cell c-nav" aria-label="Sections">
-    <ul>
-      <li><a href="#about"><span class="sq sq-red" aria-hidden="true"></span>About</a></li>
-      <li><a href="#work"><span class="sq sq-yellow" aria-hidden="true"></span>Work</a></li>
-      <li><a href="#contact"><span class="sq sq-blue" aria-hidden="true"></span>Contact</a></li>
-      <li><a href="cv/"><span class="sq sq-black" aria-hidden="true"></span>CV</a></li>
-    </ul>
-  </nav>
-
-  <main class="contents">
-
-    <div class="cell field yellow c-yel" aria-hidden="true"></div>
-
-    <section class="cell c-about" id="about" aria-labelledby="about-h" tabindex="-1">
-      <h2 class="label" id="about-h">About</h2>
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-text">
+      <h1 id="name"><span>Sam</span> <span class="l2">Larcombe</span> <span class="l3">Tee</span></h1>
       <p class="lede">I’m a physics graduate from the University of Cambridge (MSci, First Class, 2026). I build and validate computational pipelines, most recently for registering clinical and 7T post-mortem MRI of brain tumours.</p>
       <p>I want to bring physics, modern AI and medical data together to build imaging tools that help patients, and I test them against known or simulated ground truth rather than trusting review alone.</p>
-    </section>
-
-    <div class="cell field blue c-blu" aria-hidden="true"></div>
-
-    <div class="cell c-wkh">
-      <h2 class="label" id="work">Selected work</h2>
-      <p class="count" aria-hidden="true">04</p>
+      <p class="cta"><a class="btn btn-solid" href="mailto:sl2110@cantab.ac.uk">Email me</a> <a class="btn" href="#work">See the work</a></p>
     </div>
+    <svg class="composition" viewBox="0 0 400 420" aria-hidden="true">
+      <circle class="f-yel" cx="250" cy="150" r="118"/>
+      <g class="spin"><circle class="s-ink" cx="250" cy="150" r="146" stroke-width="2" stroke-dasharray="4 10"/></g>
+      <rect class="f-ink" x="-20" y="232" width="420" height="34" transform="rotate(-28 200 249)"/>
+      <polygon class="f-red" points="40,400 150,180 210,400"/>
+      <rect class="f-blu" x="268" y="268" width="96" height="96" transform="rotate(14 316 316)"/>
+      <circle class="f-vio" cx="96" cy="88" r="30"/>
+      <line class="s-ink" x1="20" y1="40" x2="380" y2="40" stroke-width="2"/>
+      <line class="s-ink" x1="330" y1="10" x2="330" y2="250" stroke-width="2"/>
+      <line class="s-ink" x1="40" y1="160" x2="190" y2="330" stroke-width="5"/>
+      <circle class="f-paper s-ink" cx="330" cy="40" r="9" stroke-width="2"/>
+      <rect class="f-ink" x="170" y="60" width="22" height="22" transform="rotate(45 181 71)"/>
+    </svg>
+  </section>
 
-    <article class="cell c-w1 work">
-      <p class="meta"><span class="num">01</span> Master’s project · 2025–26</p>
-      <h3><a href="https://git.samtee.party/sam-tee/reg-project">Part-to-whole registration of pre- and post-mortem MRI</a></h3>
-      <p>An end-to-end, config-driven Python pipeline that locates ~10&nbsp;mm 7T post-mortem brain slabs within a patient’s whole-brain clinical MRI: the first step towards aligning glioblastoma MRI with histology. It compares intensity- and segmentation-based registration and shows why each fails.</p>
-      <p class="tags">ANTsPy · SimpleITK · MONAI · SynthSeg · MedSAM2</p>
-      <p class="links"><a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/report/main.pdf">Thesis</a> <a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/poster/poster.pdf">Poster</a> <a href="https://git.samtee.party/sam-tee/reg-project">Code</a></p>
-    </article>
+  <section class="wrap block" id="work" aria-labelledby="work-h">
+    <h2 id="work-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle class="f-yel" cx="10" cy="10" r="10"/></svg>Selected work</h2>
+    <div class="cards">
 
-    <article class="cell c-w2 work">
-      <p class="meta"><span class="num">02</span> Computing project · 2025</p>
-      <h3><a href="https://git.samtee.party/sam-tee/multi-spin-encoding">Multi-spin encoding for the Ising model</a></h3>
-      <p>Monte Carlo simulation that packs 16 spins into each 64-bit integer: 16× less memory, Metropolis and Wolff updates in up to seven dimensions, checked against Onsager’s exact solution.</p>
-    </article>
+      <article class="card">
+        <svg class="plate" viewBox="0 0 240 130" aria-hidden="true">
+          <circle class="f-yel" cx="92" cy="66" r="52"/>
+          <rect class="s-ink" x="48" y="54" width="96" height="16" stroke-width="2" stroke-dasharray="5 5" transform="rotate(-12 96 62)"/>
+          <rect class="f-red" x="150" y="40" width="78" height="16" transform="rotate(-24 189 48)"/>
+          <line class="s-ink" x1="150" y1="64" x2="112" y2="66" stroke-width="2"/>
+          <polygon class="f-blu" points="186,120 206,84 226,120"/>
+        </svg>
+        <p class="meta">Master’s project · 2025–26</p>
+        <h3><a href="https://git.samtee.party/sam-tee/reg-project">Part-to-whole registration of pre- and post-mortem MRI</a></h3>
+        <p>An end-to-end, config-driven Python pipeline that locates ~10&nbsp;mm 7T post-mortem brain slabs within a patient’s whole-brain clinical MRI: the first step towards aligning glioblastoma MRI with histology. It compares intensity- and segmentation-based registration and shows why each fails.</p>
+        <p class="links"><a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/report/main.pdf">Thesis</a> <a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/poster/poster.pdf">Poster</a> <a href="https://git.samtee.party/sam-tee/reg-project">Code</a></p>
+      </article>
 
-    <div class="cell field black c-blk" aria-hidden="true"></div>
+      <article class="card">
+        <svg class="plate" viewBox="0 0 240 130" aria-hidden="true">
+          <g class="f-ink">
+            <rect x="20" y="15" width="20" height="20"/><rect x="64" y="15" width="20" height="20"/><rect x="86" y="15" width="20" height="20"/><rect x="152" y="15" width="20" height="20"/>
+            <rect x="42" y="37" width="20" height="20"/><rect x="64" y="37" width="20" height="20"/><rect x="130" y="37" width="20" height="20"/><rect x="196" y="37" width="20" height="20"/>
+            <rect x="20" y="59" width="20" height="20"/><rect x="108" y="59" width="20" height="20"/><rect x="174" y="59" width="20" height="20"/>
+            <rect x="42" y="81" width="20" height="20"/><rect x="86" y="81" width="20" height="20"/><rect x="152" y="81" width="20" height="20"/><rect x="196" y="81" width="20" height="20"/>
+          </g>
+          <g class="f-red"><rect x="130" y="59" width="20" height="20"/><rect x="152" y="59" width="20" height="20"/><rect x="130" y="81" width="20" height="20"/><rect x="152" y="37" width="20" height="20"/></g>
+          <g class="s-ink" stroke-width="1.5"><rect x="20" y="15" width="196" height="86"/></g>
+          <circle class="f-blu" cx="200" cy="112" r="12"/>
+        </svg>
+        <p class="meta">Computing project · 2025</p>
+        <h3><a href="https://git.samtee.party/sam-tee/multi-spin-encoding">Multi-spin encoding for the Ising model</a></h3>
+        <p>Monte Carlo simulation that packs 16 spins into each 64-bit integer: 16× less memory, Metropolis and Wolff updates in up to seven dimensions, checked against Onsager’s exact solution.</p>
+      </article>
 
-    <article class="cell c-w3 work">
-      <p class="meta"><span class="num">03</span> Research review · 2025</p>
-      <h3><a href="https://git.samtee.party/sam-tee/fluid-transition-review">Laminar-to-turbulent flow transition</a></h3>
-      <p>How laminar boundary layers become turbulent, and how two RANS transition models perform on flat plates, an aerofoil and a rim-driven thruster.</p>
-    </article>
+      <article class="card">
+        <svg class="plate" viewBox="0 0 240 130" aria-hidden="true">
+          <g class="s-ink" stroke-width="3" fill="none">
+            <polyline points="10,30 110,30 130,22 150,40 170,16 190,44 230,10"/>
+            <polyline points="10,55 120,55 140,48 158,66 176,40 196,72 230,38"/>
+            <polyline points="10,80 130,80 148,72 166,92 186,64 206,100 230,70"/>
+          </g>
+          <polyline class="s-blu" stroke-width="6" fill="none" points="10,105 140,105 156,96 172,116 190,90 210,122 230,98"/>
+          <circle class="f-red" cx="120" cy="66" r="16"/>
+        </svg>
+        <p class="meta">Research review · 2025</p>
+        <h3><a href="https://git.samtee.party/sam-tee/fluid-transition-review">Laminar-to-turbulent flow transition</a></h3>
+        <p>How laminar boundary layers become turbulent, and how two RANS transition models perform on flat plates, an aerofoil and a rim-driven thruster.</p>
+      </article>
 
-    <article class="cell c-w4 work">
-      <p class="meta"><span class="num">04</span> Infrastructure · ongoing</p>
-      <h3><a href="https://git.samtee.party/sam-tee/dendrix">dendrix</a></h3>
-      <p>One Nix flake that defines eight machines and more than 25 self-hosted services, including the Git server behind this work, with nightly CI pushing builds to my own binary cache.</p>
-    </article>
+      <article class="card">
+        <svg class="plate" viewBox="0 0 240 130" aria-hidden="true">
+          <g class="s-ink" stroke-width="2">
+            <line x1="120" y1="65" x2="40" y2="25"/><line x1="120" y1="65" x2="30" y2="95"/><line x1="120" y1="65" x2="85" y2="115"/>
+            <line x1="120" y1="65" x2="170" y2="15"/><line x1="120" y1="65" x2="215" y2="45"/><line x1="120" y1="65" x2="205" y2="105"/>
+            <line x1="120" y1="65" x2="140" y2="118"/><line x1="120" y1="65" x2="95" y2="12"/>
+          </g>
+          <circle class="f-yel" cx="40" cy="25" r="10"/><circle class="f-blu" cx="30" cy="95" r="8"/><circle class="f-red" cx="85" cy="115" r="7"/>
+          <circle class="f-vio" cx="170" cy="15" r="9"/><circle class="f-red" cx="215" cy="45" r="11"/><circle class="f-yel" cx="205" cy="105" r="8"/>
+          <circle class="f-blu" cx="140" cy="118" r="7"/><circle class="f-ink" cx="95" cy="12" r="6"/>
+          <rect class="f-ink" x="104" y="49" width="32" height="32" transform="rotate(45 120 65)"/>
+        </svg>
+        <p class="meta">Infrastructure · ongoing</p>
+        <h3><a href="https://git.samtee.party/sam-tee/dendrix">dendrix</a></h3>
+        <p>One Nix flake that defines eight machines and more than 25 self-hosted services, including the Git server behind this work, with nightly CI pushing builds to my own binary cache.</p>
+      </article>
 
-    <section class="cell c-edu" aria-labelledby="edu-h">
-      <h2 class="label" id="edu-h">Education</h2>
-      <p><strong>University of Cambridge</strong><br>MSci and BA, Natural Sciences (Physics)<br>First Class Honours · 2022–26</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="cell c-skills" aria-labelledby="skills-h">
-      <h2 class="label" id="skills-h">Tools</h2>
-      <dl>
-        <dt>Imaging and ML</dt><dd>PyTorch, MONAI, ANTsPy, SimpleITK, nibabel, DICOM/NIfTI</dd>
-        <dt>Scientific computing</dt><dd>Python, NumPy, SciPy, optimisation, Monte Carlo</dd>
-        <dt>Systems</dt><dd>Linux, Nix, uv, Git, CI, LaTeX</dd>
-      </dl>
-    </section>
+  <section class="wrap block" id="background" aria-labelledby="bg-h">
+    <h2 id="bg-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><polygon class="f-red" points="0,20 10,0 20,20"/></svg>Background</h2>
+    <div class="trio">
+      <div class="col">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle class="f-blu" cx="20" cy="20" r="20"/></svg>
+        <h3>Education</h3>
+        <p><strong>University of Cambridge</strong><br>MSci and BA, Natural Sciences (Physics)<br>First Class Honours · 2022–26</p>
+      </div>
+      <div class="col">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><polygon class="f-yel" points="0,40 20,0 40,40"/></svg>
+        <h3>Tools</h3>
+        <dl>
+          <dt>Imaging and ML</dt><dd>PyTorch, MONAI, ANTsPy, SimpleITK, nibabel, DICOM/NIfTI</dd>
+          <dt>Scientific computing</dt><dd>Python, NumPy, SciPy, optimisation, Monte Carlo</dd>
+          <dt>Systems</dt><dd>Linux, Nix, uv, Git, CI, LaTeX</dd>
+        </dl>
+      </div>
+      <div class="col">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><rect class="f-red" x="4" y="4" width="32" height="32" transform="rotate(12 20 20)"/></svg>
+        <h3>Teaching</h3>
+        <p>Freelance A-level tutor in physics, chemistry and mathematics since 2022. STEM SMART mentor, 2023–24, supporting students applying to university.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="cell c-teach" aria-labelledby="teach-h">
-      <h2 class="label" id="teach-h">Teaching</h2>
-      <p>Freelance A-level tutor in physics, chemistry and mathematics since 2022. STEM SMART mentor, 2023–24, supporting students applying to university.</p>
-    </section>
-
-    <div class="cell field red c-red2" aria-hidden="true"></div>
-
-    <section class="cell c-contact" id="contact" aria-labelledby="contact-h">
-      <h2 class="label" id="contact-h">Contact</h2>
+  <section class="wrap block contact" id="contact" aria-labelledby="contact-h">
+    <svg class="contact-art" viewBox="0 0 300 300" aria-hidden="true">
+      <rect class="f-ink" x="-40" y="140" width="380" height="20" transform="rotate(-20 150 150)"/>
+      <polygon class="f-red" points="220,300 260,210 300,300"/>
+      <circle class="f-vio" cx="40" cy="50" r="22"/>
+    </svg>
+    <div class="disc">
+      <h2 id="contact-h">Contact</h2>
       <p class="email"><a href="mailto:sl2110@cantab.ac.uk">sl2110@cantab.ac.uk</a></p>
-      <p><a href="https://git.samtee.party/sam-tee">git.samtee.party/sam-tee</a> · <a href="cv/">CV</a> · <a href="/Sam-Larcombe-Tee-CV.pdf" download>CV (PDF)</a></p>
-    </section>
+      <p><a href="https://git.samtee.party/sam-tee">git.samtee.party/sam-tee</a></p>
+      <p class="small"><a href="cv/">CV</a> · <a href="/Sam-Larcombe-Tee-CV.pdf" download>PDF</a></p>
+    </div>
+  </section>
 
-    <div class="cell field yellow c-yel2" aria-hidden="true"></div>
-    <div class="cell field blue c-blu2" aria-hidden="true"></div>
+</main>
 
-  </main>
-
-  <footer class="cell c-foot">
-    <p>© 2026 Sam Larcombe Tee</p>
-  </footer>
-
-</div>
+<footer class="wrap foot">
+  <p>© 2026 Sam Larcombe Tee</p>
+  <svg class="glyphs" viewBox="0 0 60 20" aria-hidden="true"><circle class="f-yel" cx="10" cy="10" r="9"/><polygon class="f-red" points="22,19 31,1 40,19"/><rect class="f-blu" x="43" y="2" width="16" height="16"/></svg>
+</footer>
 </body>
 </html>

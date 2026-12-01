@@ -1,22 +1,27 @@
 # samtee.uk
 
-Personal site for Sam Larcombe Tee, deployed to **https://samtee.uk**. It is a hand-written static site in a
-De Stijl style: a full-bleed Mondrian grid of heavy black lines with red, yellow and blue fields. It is light
-only and has no JavaScript and no build step: `site/` is the whole deployable site.
+> **This is the `geometric` branch: the alternative design.** It is not the live site: `main` holds the live
+> De Stijl design.
+
+Personal site for Sam Larcombe Tee, deployed to **https://samtee.uk**. This branch is a hand-written static
+site in a geometric-abstraction style: Suprematist and Bauhaus circles, wedges and diagonals. It follows the
+system theme, with a light/dark toggle (`site/theme.js`) that remembers the choice. Without JavaScript the
+toggle stays hidden. There is no build step: `site/` is the whole deployable site.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `site/index.html`, `site/style.css` | Home page and the stylesheet shared by every page |
+| `site/theme.js` | Light/dark toggle, the only JavaScript |
 | `site/cv/` | HTML version of the CV, linking to `site/Sam-Larcombe-Tee-CV.pdf` |
 | `site/404.html`, `site/404.css` | Page served for unknown paths |
-| `site/favicon.svg` | Mondrian favicon |
+| `site/favicon.svg` | Mondrian favicon (shared with `main`) |
 | `site/apple-touch-icon.png`, `site/social-preview.png` | PNGs rendered with resvg (see below) |
 | `site/fonts/` | Self-hosted Inter (SIL OFL, licence alongside) |
 | `site/_headers` | Cloudflare headers: strict CSP and long-lived caching for fonts |
 | `site/robots.txt`, `site/humans.txt`, `site/llms.txt`, `site/.well-known/security.txt` | Plain-text files for crawlers and people |
-| `assets/social-preview.svg` | Source of the Open Graph / Twitter card image (not deployed) |
+| `assets/social-preview.svg` | Source of the Open Graph / Twitter card image (not deployed; the De Stijl image from `main`) |
 | `cv/cv.tex` | Source of the public CV PDF |
 
 Pages link `style.css` relatively (`../style.css` from `cv/`), and fonts, the favicon, the PNGs and the PDF
@@ -24,8 +29,9 @@ absolutely (`/fonts/…`, `/favicon.svg`, `/Sam-Larcombe-Tee-CV.pdf`).
 
 ## Other branches
 
-- `geometric`: the alternative design (geometric abstraction: Suprematist and Bauhaus circles, wedges and
-  diagonals, with a light/dark toggle), with the same content, icons and plain-text files.
+- `main`: the live De Stijl design (a Mondrian grid, light only, no JavaScript). This branch was cut from it
+  and differs only in `site/index.html`, `site/style.css`, `site/theme.js`, `site/cv/index.html`,
+  `site/_headers` (`script-src 'self'` for `theme.js`) and this README.
 - `archive/zola`: the previous Zola site, kept for reference.
 
 ## CV
@@ -55,7 +61,8 @@ It does not apply `_headers`, so the CSP can only be checked on Cloudflare.
 ## Deploy
 
 Cloudflare Pages builds from the GitHub push mirror of the Forgejo repo. Pushing to `main` deploys to
-samtee.uk. Pages project settings:
+samtee.uk. This branch only reaches samtee.uk if it is merged into `main`, although if preview deployments
+are enabled for all branches, pushing it gives a `*.pages.dev` preview. Pages project settings:
 
 | Setting | Value |
 |---|---|
@@ -70,8 +77,8 @@ secrets.
 
 ## Notes
 
-- Colours come only from the akhlus base16 palette (`theme.toml`), and all text pairs meet WCAG AAA. Accents
-  are used as fills, never as text.
-- The CSP in `site/_headers` blocks all scripts and inline styles, so keep all CSS in `style.css` and add no
-  `style=""` attributes or `<style>` blocks.
+- Colours come only from the akhlus base16 palette (`theme.toml`), and all text pairs meet WCAG AAA in
+  light and dark mode. Accents are used as fills, never as text.
+- The CSP in `site/_headers` allows only same-origin scripts and blocks inline scripts and styles, so keep all
+  CSS in `style.css` and JavaScript in `theme.js`, and add no `style=""` attributes or `<style>` blocks.
 - Deliberately left out: the phone number, the photo and the referees. Contact is `sl2110@cantab.ac.uk`.

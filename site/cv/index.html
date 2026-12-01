@@ -23,119 +23,143 @@
 <meta name="twitter:description" content="Curriculum vitae of Sam Larcombe Tee: physics graduate (MSci, Cambridge) working on AI for medical imaging.">
 <meta name="twitter:image" content="https://samtee.uk/social-preview.png">
 <meta name="twitter:image:alt" content="A De Stijl grid of thick black lines with red, yellow and blue fields. The name Sam Larcombe Tee is set in heavy black capitals, above the lines “Physics graduate · MSci, Cambridge” and “AI for medical imaging · samtee.uk”.">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f0f0f0">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
 </head>
 <body>
-<a class="skip" href="#education">Skip to content</a>
-<div class="canvas cv-canvas">
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="cell c-name">
-    <h1>Sam<br>Larcombe<br>Tee</h1>
-  </header>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../">
+      <svg class="glyphs" viewBox="0 0 60 20" aria-hidden="true"><circle class="f-yel" cx="10" cy="10" r="9"/><polygon class="f-red" points="22,19 31,1 40,19"/><rect class="f-blu" x="43" y="2" width="16" height="16"/></svg>
+      <span>Sam Larcombe Tee</span>
+    </a>
+    <div class="top-right">
+      <nav aria-label="Contact">
+        <a href="./" aria-current="page">CV</a>
+        <a href="mailto:sl2110@cantab.ac.uk" title="sl2110@cantab.ac.uk">Email</a>
+        <a href="https://git.samtee.party/sam-tee" title="git.samtee.party/sam-tee">Git</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <div class="cell field red c-red" aria-hidden="true"></div>
+<main id="main" tabindex="-1">
 
-  <nav class="cell c-act" aria-label="CV">
-    <p class="cv-title">Curriculum vitae</p>
-    <p class="links"><a class="solid" href="/Sam-Larcombe-Tee-CV.pdf" download>Download PDF</a> <a href="../">Home</a></p>
-    <p class="small"><a href="mailto:sl2110@cantab.ac.uk">sl2110@cantab.ac.uk</a><br><a href="https://git.samtee.party/sam-tee">git.samtee.party/sam-tee</a></p>
-  </nav>
+  <section class="cv-hero wrap" aria-labelledby="cv-h">
+    <div>
+      <h1 id="cv-h"><span>Curriculum</span> <span class="l2">vitae</span></h1>
+      <p class="cta"><a class="btn btn-solid" href="/Sam-Larcombe-Tee-CV.pdf" download>Download PDF</a> <a class="btn" href="../">Home</a></p>
+    </div>
+    <svg class="cv-art" viewBox="0 0 300 200" aria-hidden="true">
+      <circle class="f-yel" cx="190" cy="100" r="80"/>
+      <rect class="f-ink" x="10" y="92" width="290" height="20" transform="rotate(-18 155 102)"/>
+      <polygon class="f-red" points="40,190 90,70 140,190"/>
+      <rect class="f-blu" x="236" y="128" width="52" height="52" transform="rotate(12 262 154)"/>
+      <circle class="f-vio" cx="60" cy="34" r="18"/>
+    </svg>
+  </section>
 
-  <main class="contents">
-
-    <div class="cell field yellow c-yel" aria-hidden="true"></div>
-
-    <section class="cell c-edu" id="education" aria-labelledby="edu-h" tabindex="-1">
-      <h2 class="label" id="edu-h">Education</h2>
-      <h3>University of Cambridge <span class="when">Oct 2022 – Jul 2026</span></h3>
+  <section class="wrap block" aria-labelledby="edu-h">
+    <h2 id="edu-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle class="f-yel" cx="10" cy="10" r="10"/></svg>Education</h2>
+    <div class="card cv-card">
+      <p class="meta">Oct 2022 – Jul 2026</p>
+      <h3>University of Cambridge</h3>
       <p>MSci and BA in Natural Sciences (Physics), integrated four-year Master’s</p>
       <ul class="points">
         <li><strong>MSci: First Class Honours</strong> (73%, 2026). <strong>BA: First Class Honours</strong> (72%, 2025).</li>
         <li>Relevant marks: Master’s project 78%, Medical Physics 77%, Advanced Quantum Physics 79%, Research Review 77%.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <div class="cell field blue c-blu" aria-hidden="true"></div>
+  <section class="wrap block" aria-labelledby="res-h">
+    <h2 id="res-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><polygon class="f-red" points="0,20 10,0 20,20"/></svg>Research experience</h2>
+    <div class="cv-stack">
+      <article class="card cv-card">
+        <p class="meta">Master’s project · 2025–26 · Awarded 78%</p>
+        <h3><a href="https://git.samtee.party/sam-tee/reg-project">Part-to-whole registration of pre- and post-mortem MRI</a></h3>
+        <p>Supervised by Dr Ines P. Machado (Department of Oncology) and Arif Jabbar (CRUK Cambridge Institute).</p>
+        <ul class="points">
+          <li>Located ~10&nbsp;mm 7T post-mortem MRI slabs of glioblastoma brains within each patient’s multi-sequence clinical MRI (T1, T1c, T2, FLAIR): the first step towards MRI–histology alignment.</li>
+          <li>Built an end-to-end, config-driven Python pipeline: DICOM conversion, N4 bias correction, co-registration, skull stripping, segmentation, registration, metrics and visual QC.</li>
+          <li>Chained and compared tools: SynthSeg and a pretrained BraTS SwinUNETR (MONAI/PyTorch, GPU), a GMM-MRF model (ANTs Atropos), and prompt-based MedSAM2 foundation-model segmentation.</li>
+          <li>Posed registration as optimisation: mutual-information rigid/affine registration (ANTs) and my own soft generalised-Dice optimiser on multi-class label maps (SciPy), over a sliding-window search.</li>
+          <li>Explained why each method failed: fixation alters tissue relaxation and contrast, in-vivo models do not transfer to partial ex-vivo tissue (domain shift), and without spatial priors the cost landscape is nearly flat. Recommended acquisition changes and learning-based registration on synthetic slabs.</li>
+          <li>Validated my registration optimiser on a synthetic phantom with a known motion.</li>
+          <li>Communicated results in a thesis and a conference-style poster.</li>
+        </ul>
+        <p class="links"><a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/report/main.pdf">Thesis</a> <a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/poster/poster.pdf">Poster</a> <a href="https://git.samtee.party/sam-tee/reg-project">Code</a></p>
+      </article>
+      <div class="cv-pair">
+        <article class="card cv-card">
+          <p class="meta">Computing project · 2025</p>
+          <h3><a href="https://git.samtee.party/sam-tee/multi-spin-encoding">Multi-spin encoding for Ising models</a></h3>
+          <ul class="points">
+            <li>Monte Carlo simulation (Metropolis–Hastings and Wolff, up to 7D) storing 16 spins per 64-bit integer with bitwise updates: 16× less memory. Validated against Onsager’s exact 2D solution and benchmarked.</li>
+          </ul>
+        </article>
+        <article class="card cv-card">
+          <p class="meta">Research review · 2025 · Awarded 77%</p>
+          <h3><a href="https://git.samtee.party/sam-tee/fluid-transition-review">Laminar-to-turbulent flow transition</a></h3>
+          <p>Supervised by Dr Hrvoje Jasak.</p>
+          <ul class="points">
+            <li>Reviewed transition physics and compared two RANS transition models against validation cases.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <article class="cell c-proj work">
-      <h2 class="label">Research experience</h2>
-      <p class="meta"><span class="num">01</span> Master’s project · 2025–26 · Awarded 78%</p>
-      <h3><a href="https://git.samtee.party/sam-tee/reg-project">Part-to-whole registration of pre- and post-mortem MRI</a></h3>
-      <p>Supervised by Dr Ines P. Machado (Department of Oncology) and Arif Jabbar (CRUK Cambridge Institute).</p>
-      <ul class="points">
-        <li>Located ~10&nbsp;mm 7T post-mortem MRI slabs of glioblastoma brains within each patient’s multi-sequence clinical MRI (T1, T1c, T2, FLAIR): the first step towards MRI–histology alignment.</li>
-        <li>Built an end-to-end, config-driven Python pipeline: DICOM conversion, N4 bias correction, co-registration, skull stripping, segmentation, registration, metrics and visual QC.</li>
-        <li>Chained and compared tools: SynthSeg and a pretrained BraTS SwinUNETR (MONAI/PyTorch, GPU), a GMM-MRF model (ANTs Atropos), and prompt-based MedSAM2 foundation-model segmentation.</li>
-        <li>Posed registration as optimisation: mutual-information rigid/affine registration (ANTs) and my own soft generalised-Dice optimiser on multi-class label maps (SciPy), over a sliding-window search.</li>
-        <li>Explained why each method failed: fixation alters tissue relaxation and contrast, in-vivo models do not transfer to partial ex-vivo tissue (domain shift), and without spatial priors the cost landscape is nearly flat. Recommended acquisition changes and learning-based registration on synthetic slabs.</li>
-        <li>Validated my registration optimiser on a synthetic phantom with a known motion.</li>
-        <li>Communicated results in a thesis and a conference-style poster.</li>
-      </ul>
-      <p class="links"><a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/report/main.pdf">Thesis</a> <a href="https://git.samtee.party/sam-tee/reg-project/src/branch/main/poster/poster.pdf">Poster</a> <a href="https://git.samtee.party/sam-tee/reg-project">Code</a></p>
-    </article>
+  <section class="wrap block" aria-labelledby="swe-h">
+    <h2 id="swe-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect class="f-blu" x="1" y="1" width="18" height="18"/></svg>Software engineering</h2>
+    <ul class="points wide">
+      <li>Modular, documented imaging package with validated TOML configuration (pydantic) and public READMEs.</li>
+      <li>Git throughout; pinned, reproducible environments with uv and Nix flakes (code, thesis and figures rebuild with one command).</li>
+      <li><a href="https://git.samtee.party/sam-tee/dendrix">dendrix</a>: one Nix flake defining 8 machines and 25+ self-hosted services, with my own Git server and nightly CI pushing builds to a binary cache.</li>
+    </ul>
+  </section>
 
-    <article class="cell c-comp work">
-      <p class="meta"><span class="num">02</span> Computing project · 2025</p>
-      <h3><a href="https://git.samtee.party/sam-tee/multi-spin-encoding">Multi-spin encoding for Ising models</a></h3>
-      <ul class="points">
-        <li>Monte Carlo simulation (Metropolis–Hastings and Wolff, up to 7D) storing 16 spins per 64-bit integer with bitwise updates: 16× less memory. Validated against Onsager’s exact 2D solution and benchmarked.</li>
-      </ul>
-    </article>
+  <section class="wrap block" aria-labelledby="skills-h">
+    <h2 id="skills-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle class="f-vio" cx="10" cy="10" r="10"/></svg>Technical skills</h2>
+    <dl class="skill-grid">
+      <div><dt>Programming and ML</dt><dd>Python (NumPy, SciPy, scikit-learn, matplotlib), PyTorch, MONAI</dd></div>
+      <div><dt>Medical imaging</dt><dd>ANTsPy, SimpleITK, nibabel, DICOM/NIfTI; multi-sequence brain MRI; segmentation, registration, image-similarity and overlap metrics</dd></div>
+      <div><dt>Numerical methods</dt><dd>Optimisation, Monte Carlo simulation, validation against known ground truth</dd></div>
+      <div><dt>Systems</dt><dd>Linux and shell scripting, Git, Nix, uv, CI; LaTeX</dd></div>
+      <div class="span2"><dt>Agentic AI tools</dt><dd>Coding agents (e.g. Claude Code, Codex) in a pair-programming style; built the Master’s pipeline this way, with all output reviewed, tested and edited by me, and the use disclosed in the repository</dd></div>
+    </dl>
+  </section>
 
-    <article class="cell c-rev work">
-      <p class="meta"><span class="num">03</span> Research review · 2025 · Awarded 77%</p>
-      <h3><a href="https://git.samtee.party/sam-tee/fluid-transition-review">Laminar-to-turbulent flow transition</a></h3>
-      <p>Supervised by Dr Hrvoje Jasak.</p>
-      <ul class="points">
-        <li>Reviewed transition physics and compared two RANS transition models against validation cases.</li>
-      </ul>
-    </article>
+  <section class="wrap block" aria-labelledby="teach-h">
+    <h2 id="teach-h"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><polygon class="f-yel" points="0,20 10,0 20,20"/></svg>Teaching and outreach</h2>
+    <div class="cv-pair">
+      <div class="card cv-card">
+        <p class="meta">Freelance · 2022 – present</p>
+        <h3>Tutor</h3>
+        <p>A-level physics, chemistry and mathematics; explaining technical ideas to non-specialists.</p>
+      </div>
+      <div class="card cv-card">
+        <p class="meta">Nov 2023 – Apr 2024</p>
+        <h3>STEM SMART mentor</h3>
+        <p>Mentored a group of students applying to university; prepared and delivered slide sessions.</p>
+      </div>
+    </div>
+  </section>
 
-    <div class="cell field black c-blk" aria-hidden="true"></div>
+</main>
 
-    <section class="cell c-swe" aria-labelledby="swe-h">
-      <h2 class="label" id="swe-h">Software engineering</h2>
-      <ul class="points">
-        <li>Modular, documented imaging package with validated TOML configuration (pydantic) and public READMEs.</li>
-        <li>Git throughout; pinned, reproducible environments with uv and Nix flakes (code, thesis and figures rebuild with one command).</li>
-        <li><a href="https://git.samtee.party/sam-tee/dendrix">dendrix</a>: one Nix flake defining 8 machines and 25+ self-hosted services, with my own Git server and nightly CI pushing builds to a binary cache.</li>
-      </ul>
-    </section>
-
-    <section class="cell c-skills" aria-labelledby="skills-h">
-      <h2 class="label" id="skills-h">Technical skills</h2>
-      <dl>
-        <dt>Programming and ML</dt><dd>Python (NumPy, SciPy, scikit-learn, matplotlib), PyTorch, MONAI</dd>
-        <dt>Medical imaging</dt><dd>ANTsPy, SimpleITK, nibabel, DICOM/NIfTI; multi-sequence brain MRI; segmentation, registration, image-similarity and overlap metrics</dd>
-        <dt>Numerical methods</dt><dd>Optimisation, Monte Carlo simulation, validation against known ground truth</dd>
-        <dt>Systems</dt><dd>Linux and shell scripting, Git, Nix, uv, CI; LaTeX</dd>
-        <dt>Agentic AI tools</dt><dd>Coding agents (e.g. Claude Code, Codex) in a pair-programming style; built the Master’s pipeline this way, with all output reviewed, tested and edited by me, and the use disclosed in the repository</dd>
-      </dl>
-    </section>
-
-    <section class="cell c-teach" aria-labelledby="teach-h">
-      <h2 class="label" id="teach-h">Teaching and outreach</h2>
-      <h3>Tutor <span class="when">Freelance, 2022 – present</span></h3>
-      <ul class="points"><li>A-level physics, chemistry and mathematics; explaining technical ideas to non-specialists.</li></ul>
-      <h3>STEM SMART mentor <span class="when">Nov 2023 – Apr 2024</span></h3>
-      <ul class="points"><li>Mentored a group of students applying to university; prepared and delivered slide sessions.</li></ul>
-    </section>
-
-    <div class="cell field red c-red2" aria-hidden="true"></div>
-    <div class="cell field yellow c-yel2" aria-hidden="true"></div>
-    <div class="cell field blue c-blu2" aria-hidden="true"></div>
-
-  </main>
-
-  <footer class="cell c-foot">
-    <p>© 2026 Sam Larcombe Tee · <a href="../">Home</a></p>
-  </footer>
-
-</div>
+<footer class="wrap foot">
+  <p>© 2026 Sam Larcombe Tee · <a href="../">Home</a></p>
+  <svg class="glyphs" viewBox="0 0 60 20" aria-hidden="true"><circle class="f-yel" cx="10" cy="10" r="9"/><polygon class="f-red" points="22,19 31,1 40,19"/><rect class="f-blu" x="43" y="2" width="16" height="16"/></svg>
+</footer>
 </body>
 </html>

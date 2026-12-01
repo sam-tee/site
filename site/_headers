@@ -2,13 +2,17 @@
 # same-origin theme toggle (theme.js). Same-origin scripts also cover Cloudflare's injected /cdn-cgi/ scripts
 # (email obfuscation), and the Web Analytics beacon reports to cloudflareinsights.com. Inline scripts, inline
 # style="" attributes and <style> blocks stay blocked.
+# The fixed nonce lets Cloudflare's JavaScript Detections (bot management) run: Cloudflare reads it from this
+# header and adds it to the inline script it injects, which then reports to /cdn-cgi/challenge-platform/
+# (hence connect-src 'self'). A fixed nonce is public, so it guards inline scripts about as weakly as
+# 'unsafe-inline'; that is acceptable here because the pages are static and take no user input.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' 'nonce-/NW1U52OzuaIqXNHdC3ykDioIGoqSKzX' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

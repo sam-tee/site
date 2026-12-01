@@ -1,23 +1,94 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+  description = "samtee.uk: static personal site for Sam Larcombe Tee";
 
-  outputs = { self, nixpkgs }:
-    let
-      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
-      forEachSystem = f: nixpkgs.lib.genAttrs systems (system:
-        let pkgs = import nixpkgs { inherit system; }; in f pkgs);
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+  outputs = {
+    self,
+    nixpkgs,
+  }: let
+    systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin"];
+    forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+
+    texFor = pkgs:
+      pkgs.texliveSmall.withPackages (ps:
+        with ps; [
+          latexmk
+          titlesec
+          enumitem
+          ocgx2
+        ]);
+  in {
+    packages = forAll (pkgs: rec {
+      # The deployable site: exactly the contents of ./site.
+      site = pkgs.runCommand "samtee-uk-site" {} "cp -r ${./site} $out";
+
+      # The public CV (no references, no phone number), built from cv/cv.tex.
+      cv-pdf = pkgs.runCommand "samtee-uk-cv" {nativeBuildInputs = [(texFor pkgs)];} ''
+        cp ${./cv/cv.tex} cv.tex
+        export HOME=$TMPDIR
+        latexmk -pdf -interaction=nonstopmode -halt-on-error cv.tex
+        mkdir -p $out
+        cp cv.pdf $out/Sam-Larcombe-Tee-CV.pdf
+      '';
+
+      # `nix run .#cv` rebuilds the CV and copies it into site/, which is what gets deployed.
+      cv = pkgs.writeShellApplication {
+        name = "samtee-uk-cv";
+        text = ''
+          install -m 644 ${cv-pdf}/Sam-Larcombe-Tee-CV.pdf site/Sam-Larcombe-Tee-CV.pdf
+          echo "Wrote site/Sam-Larcombe-Tee-CV.pdf"
+        '';
+      };
+
+      # `nix run .#icons` renders the PNGs in site/ from their SVG sources with resvg,
+      # using Inter from nixpkgs (not system fonts) so the output is reproducible.
+      icons = pkgs.writeShellApplication {
+        name = "samtee-uk-icons";
+        runtimeInputs = [pkgs.resvg];
+        text = ''
+          fonts=(--skip-system-fonts --use-font-file ${pkgs.inter}/share/fonts/truetype/Inter.ttc)
+          resvg "''${fonts[@]}" -w 180 -h 180 site/favicon.svg site/apple-touch-icon.png
+          resvg "''${fonts[@]}" -w 1200 -h 630 assets/social-preview.svg site/social-preview.png
+          echo "Wrote site/apple-touch-icon.png and site/social-preview.png"
+        '';
+      };
+
+      # `nix run .` serves the site locally.
+      serve = pkgs.writeShellApplication {
+        name = "samtee-uk-serve";
+        runtimeInputs = [pkgs.python3];
+        text = ''
+          port="''${PORT:-8000}"
+          echo "Serving samtee.uk on http://127.0.0.1:$port/"
+          exec python3 -m http.server "$port" --bind 127.0.0.1 --directory ${site}
+        '';
+      };
+
+      default = serve;
+    });
+
+    apps = forAll (pkgs: let
+      p = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
-      devShells = forEachSystem (pkgs: {
-        default = pkgs.mkShell {
-          packages = with pkgs; [
-            zola
-            resvg
-            (texlive.combine { inherit (texlive) scheme-small latexmk titlesec enumitem parskip ocgx2; })
-          ];
-          # NOTE: wrangler deliberately NOT pinned here — its closure is huge
-          # and slow to fetch on small machines. For Cloudflare deploys, use
-          # `npm i -g wrangler` on a machine with Node, or dashboard upload.
-        };
-      });
-    };
+      default = {
+        type = "app";
+        program = "${p.serve}/bin/samtee-uk-serve";
+      };
+      cv = {
+        type = "app";
+        program = "${p.cv}/bin/samtee-uk-cv";
+      };
+      icons = {
+        type = "app";
+        program = "${p.icons}/bin/samtee-uk-icons";
+      };
+    });
+
+    devShells = forAll (pkgs: {
+      default = pkgs.mkShell {packages = [pkgs.python3 pkgs.alejandra pkgs.resvg (texFor pkgs)];};
+    });
+
+    formatter = forAll (pkgs: pkgs.alejandra);
+  };
 }

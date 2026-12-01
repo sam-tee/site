@@ -1,0 +1,6 @@
+# robots.txt for https://samtee.uk
+# Static site with no bot protection in front of it, so no per-bot rules:
+# crawlers that respect this file are welcome, search engines included.
+
+User-agent: *
+Allow: /

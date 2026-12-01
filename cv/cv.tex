@@ -1,7 +1,5 @@
-% Public web CV for samtee.uk (served as static/cv.pdf).
-% Derived from the base CV in ~/Projects/phd/cv.tex, minus the phone number and referee
-% contact details. Keep to 2 pages.
-% Build: nix develop -c latexmk -pdf -outdir="$TMPDIR/cv" cv.tex, then copy cv.pdf to static/.
+% Public CV for samtee.uk: the base CV from ~/Projects/phd/cv.tex (synced 1 Dec 2026) without the
+% References section or phone number. Build: nix run .#cv (writes site/Sam-Larcombe-Tee-CV.pdf).
 \documentclass[a4paper,11pt]{article}
 \usepackage[margin=0.85in]{geometry}
 \usepackage{titlesec}
@@ -9,6 +7,7 @@
 % ocgcolorlinks: links show in blue on screen but print in black
 \usepackage[ocgcolorlinks, urlcolor=blue, linkcolor=black]{hyperref}
 \usepackage{parskip}
+\hypersetup{pdftitle={Sam Larcombe Tee: CV}, pdfauthor={Sam Larcombe Tee}}
 
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
 \titlespacing*{\section}{0pt}{10pt}{4pt}
@@ -104,8 +103,5 @@ Supervised by Dr Hrvoje Jasak. Awarded 77\%. \repo{fluid-transition-review}
 \begin{itemize}
   \item Mentored a group of students applying to university; prepared and delivered slide sessions.
 \end{itemize}
-
-\section*{References}
-Available on request.
 
 \end{document}

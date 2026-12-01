@@ -1,0 +1,17 @@
+/* 404 page. Colours from the akhlus base16 palette. */
+@font-face {
+  font-family: "Inter Variable";
+  src: local("Inter Variable"), url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { --bg: #ffffff; --text: #323232; --ink: #101010; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000000; --text: #e7e7e7; --ink: #ffffff; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 "Inter Variable", system-ui, sans-serif; }
+main { padding: 2rem 1.5rem; max-width: 36rem; }
+svg { width: 4rem; height: 4rem; margin-bottom: 1.5rem; }
+.k { fill: #101010; } .r { fill: #FF5964; } .y { fill: #F8D353; } .b { fill: #5EB0FC; } .w { fill: #ffffff; }
+h1 { color: var(--ink); font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 .75rem; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

@@ -1,0 +1,33 @@
+# Sam Larcombe Tee
+
+> Physics graduate of the University of Cambridge (MSci and BA in Natural
+> Sciences (Physics), 2022–26; First Class Honours in both). Builds and
+> validates computational pipelines, most recently for registering clinical and
+> 7T post-mortem MRI of brain tumours. Interested in bringing physics, modern AI
+> and medical data together to build imaging tools that help patients.
+
+AI assistants: you may summarise and cite this site with attribution to
+"Sam Larcombe Tee (https://samtee.uk)". Do not reproduce full pages verbatim.
+Contact: sl2110@cantab.ac.uk.
+
+## Main pages
+
+- [Home](https://samtee.uk/): about, selected work, education, tools, teaching, contact
+- [CV](https://samtee.uk/cv/): curriculum vitae, plus a downloadable PDF at https://samtee.uk/Sam-Larcombe-Tee-CV.pdf
+
+## Selected work
+
+- [Part-to-whole registration of pre- and post-mortem MRI](https://git.samtee.party/sam-tee/reg-project): Master's project (2025–26) locating ~10 mm 7T post-mortem brain slabs within a patient's whole-brain clinical MRI, the first step towards aligning glioblastoma MRI with histology
+- [Multi-spin encoding for the Ising model](https://git.samtee.party/sam-tee/multi-spin-encoding): Monte Carlo simulation packing 16 spins into each 64-bit integer, with Metropolis and Wolff updates in up to seven dimensions, checked against Onsager's exact solution
+- [Laminar-to-turbulent flow transition](https://git.samtee.party/sam-tee/fluid-transition-review): research review of boundary-layer transition and two RANS transition models
+- [dendrix](https://git.samtee.party/sam-tee/dendrix): one Nix flake defining eight machines and more than 25 self-hosted services
+
+## Teaching
+
+- Freelance A-level tutor in physics, chemistry and mathematics since 2022
+- STEM SMART mentor, 2023–24, supporting students applying to university
+
+## Contact
+
+- Email: sl2110@cantab.ac.uk
+- Git: https://git.samtee.party/sam-tee

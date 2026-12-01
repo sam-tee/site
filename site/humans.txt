@@ -3,8 +3,10 @@ Name: Sam Larcombe Tee
 Site: https://samtee.uk
 Contact: sl2110@cantab.ac.uk
 Git: https://git.samtee.party/sam-tee
+Source: https://git.samtee.party/sam-tee/site
 
 /* SITE */
 Standards: HTML, CSS
-Components: Zola static site generator
+Components: Hand-written static HTML and CSS, no JavaScript
+Typeface: Inter
 Hosting: Cloudflare Pages

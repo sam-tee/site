@@ -1,21 +1,77 @@
-# samtee.uk — personal site
+# samtee.uk
 
-Zola static site for Sam Larcombe Tee (MSci Physics, Cambridge).
-Deploys to **https://samtee.uk** via Cloudflare Pages.
+Personal site for Sam Larcombe Tee, deployed to **https://samtee.uk**. It is a hand-written static site in a
+De Stijl style: a full-bleed Mondrian grid of heavy black lines with red, yellow and blue fields. It is light
+only and has no JavaScript and no build step: `site/` is the whole deployable site.
 
-## Local build
+## Layout
+
+| Path | Contents |
+|---|---|
+| `site/index.html`, `site/style.css` | Home page and the stylesheet shared by every page |
+| `site/cv/` | HTML version of the CV, linking to `site/Sam-Larcombe-Tee-CV.pdf` |
+| `site/404.html`, `site/404.css` | Page served for unknown paths |
+| `site/favicon.svg` | Mondrian favicon |
+| `site/apple-touch-icon.png`, `site/social-preview.png` | PNGs rendered with resvg (see below) |
+| `site/fonts/` | Self-hosted Inter (SIL OFL, licence alongside) |
+| `site/_headers` | Cloudflare headers: strict CSP and long-lived caching for fonts |
+| `site/robots.txt`, `site/humans.txt`, `site/llms.txt`, `site/.well-known/security.txt` | Plain-text files for crawlers and people |
+| `assets/social-preview.svg` | Source of the Open Graph / Twitter card image (not deployed) |
+| `cv/cv.tex` | Source of the public CV PDF |
+
+Pages link `style.css` relatively (`../style.css` from `cv/`), and fonts, the favicon, the PNGs and the PDF
+absolutely (`/fonts/…`, `/favicon.svg`, `/Sam-Larcombe-Tee-CV.pdf`).
+
+## Other branches
+
+- `geometric`: the alternative design (geometric abstraction: Suprematist and Bauhaus circles, wedges and
+  diagonals, with a light/dark toggle), with the same content, icons and plain-text files.
+- `archive/zola`: the previous Zola site, kept for reference.
+
+## CV
+
+`site/cv/` is an HTML version of the CV, and links to `site/Sam-Larcombe-Tee-CV.pdf`. That PDF is built from
+`cv/cv.tex`, which is the base CV (`~/Projects/phd/cv.tex`) with the References section and phone number
+removed. After editing it, run `nix run .#cv` to rebuild the PDF into `site/`. The PDF is committed because
+Cloudflare deploys `site/` as is.
+
+## Icons and social preview
+
+`site/apple-touch-icon.png` (180×180) is rendered from `site/favicon.svg`, and `site/social-preview.png`
+(1200×630) from `assets/social-preview.svg`. After editing either SVG, run `nix run .#icons` to re-render
+both with resvg, using Inter from nixpkgs rather than system fonts.
+
+## Run locally
 
 ```sh
-nix develop -c zola serve      # live preview
-nix develop -c zola build      # outputs to public/
+nix run .            # serves site/ on http://127.0.0.1:8000 (PORT=xxxx to change)
+nix fmt .            # format flake.nix with alejandra
+nix develop          # shell with python3, alejandra, resvg and LaTeX
 ```
 
-`static/cv.pdf` is the downloadable CV, built from `cv.tex`: the public variant of the
-base CV, with no phone number or referee contact details. Rebuild with
-`nix develop -c latexmk -pdf -outdir="$TMPDIR/cv" cv.tex` and copy the PDF into `static/`.
-`static/_headers` forces it to download with a proper filename on Cloudflare.
+`nix run .` serves the committed or staged state of `site/`, because flakes only see files Git knows about.
+It does not apply `_headers`, so the CSP can only be checked on Cloudflare.
 
-## Automatic Deployment
+## Deploy
 
-Forgejo repo has a push mirror to GitHub which then deploys the page to 
-cloudflare pages
+Cloudflare Pages builds from the GitHub push mirror of the Forgejo repo. Pushing to `main` deploys to
+samtee.uk. Pages project settings:
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | none (leave empty) |
+| Build output directory | `site` |
+
+`.github/workflows/deploy.yml` is a manual fallback (`workflow_dispatch`) that uploads `site/` with Wrangler
+(`pages deploy site --project-name=samtee`). It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+secrets.
+
+## Notes
+
+- Colours come only from the akhlus base16 palette (`theme.toml`), and all text pairs meet WCAG AAA. Accents
+  are used as fills, never as text.
+- The CSP in `site/_headers` blocks all scripts and inline styles, so keep all CSS in `style.css` and add no
+  `style=""` attributes or `<style>` blocks.
+- Deliberately left out: the phone number, the photo and the referees. Contact is `sl2110@cantab.ac.uk`.

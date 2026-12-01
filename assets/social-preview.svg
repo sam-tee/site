@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<!-- Social preview (Open Graph / Twitter card) in the De Stijl style of the site.
+     Colours: akhlus base16 light (base00 #ffffff, base07 #101010, base08 #FF5964,
+     base0A #E8C343, base0D #5EB0FC). Accents are fills only; all text is #101010.
+     Render with `nix run .#icons`, which uses Inter from nixpkgs. -->
+<rect width="1200" height="630" fill="#101010"/>
+<rect x="0" y="0" width="770" height="436" fill="#ffffff"/>
+<rect x="784" y="0" width="416" height="262" fill="#FF5964"/>
+<rect x="784" y="276" width="196" height="160" fill="#ffffff"/>
+<rect x="994" y="276" width="206" height="160" fill="#E8C343"/>
+<rect x="0" y="450" width="246" height="180" fill="#5EB0FC"/>
+<rect x="260" y="450" width="940" height="180" fill="#ffffff"/>
+<g font-family="Inter" fill="#101010">
+  <text font-size="112" font-weight="900" letter-spacing="-1.7">
+    <tspan x="52" y="186">SAM</tspan>
+    <tspan x="52" y="285">LARCOMBE</tspan>
+    <tspan x="52" y="384">TEE</tspan>
+  </text>
+  <text x="304" y="522" font-size="22" font-weight="800" letter-spacing="3.5">PHYSICS GRADUATE · MSCI, CAMBRIDGE</text>
+  <text x="304" y="578" font-size="38" font-weight="600" letter-spacing="-0.4">AI for medical imaging · samtee.uk</text>
+</g>
+</svg>

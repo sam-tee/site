@@ -17,6 +17,7 @@ only and has no JavaScript and no build step: `site/` is the whole deployable si
 | `site/_headers` | Cloudflare headers: strict CSP and long-lived caching for fonts |
 | `site/robots.txt`, `site/humans.txt`, `site/llms.txt`, `site/.well-known/security.txt` | Plain-text files for crawlers and people |
 | `assets/social-preview.svg` | Source of the Open Graph / Twitter card image (not deployed) |
+| `assets/favicon-preview.svg` | Preview favicon, the same grid in negative, used only by `nix run .` (not deployed) |
 | `cv/cv.tex` | Source of the public CV PDF |
 
 Pages link `style.css` relatively (`../style.css` from `cv/`), and fonts, the favicon, the PNGs and the PDF
@@ -45,12 +46,14 @@ both with resvg, using Inter from nixpkgs rather than system fonts.
 ## Run locally
 
 ```sh
-nix run .            # serves site/ on http://127.0.0.1:8000 (PORT=xxxx to change)
+nix run .            # serves a preview of site/ on http://127.0.0.1:8000 (PORT=xxxx to change)
 nix fmt .            # format flake.nix with alejandra
 nix develop          # shell with python3, alejandra, resvg and LaTeX
 ```
 
-`nix run .` serves the committed or staged state of `site/`, because flakes only see files Git knows about.
+`nix run .` serves a copy of `site/` with the preview favicon swapped in, so local tabs stand out from the
+live site; nothing else differs. It serves the committed or staged state, because flakes only see files Git
+knows about.
 It does not apply `_headers`, so the CSP can only be checked on Cloudflare.
 
 ## Deploy

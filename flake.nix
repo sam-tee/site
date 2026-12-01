@@ -23,6 +23,14 @@
       # The deployable site: exactly the contents of ./site.
       site = pkgs.runCommand "samtee-uk-site" {} "cp -r ${./site} $out";
 
+      # What `nix run .` serves: the site with the preview favicon (the same grid in negative) swapped in,
+      # so a local tab can't be mistaken for samtee.uk.
+      preview = pkgs.runCommand "samtee-uk-preview" {} ''
+        cp -r ${./site} $out
+        chmod -R u+w $out
+        cp ${./assets/favicon-preview.svg} $out/favicon.svg
+      '';
+
       # The public CV (no references, no phone number), built from cv/cv.tex.
       cv-pdf = pkgs.runCommand "samtee-uk-cv" {nativeBuildInputs = [(texFor pkgs)];} ''
         cp ${./cv/cv.tex} cv.tex
@@ -60,8 +68,8 @@
         runtimeInputs = [pkgs.python3];
         text = ''
           port="''${PORT:-8000}"
-          echo "Serving samtee.uk on http://127.0.0.1:$port/"
-          exec python3 -m http.server "$port" --bind 127.0.0.1 --directory ${site}
+          echo "Serving a preview of samtee.uk on http://127.0.0.1:$port/ (with the preview favicon)"
+          exec python3 -m http.server "$port" --bind 127.0.0.1 --directory ${preview}
         '';
       };
 

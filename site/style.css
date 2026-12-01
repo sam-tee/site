@@ -271,7 +271,6 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
 .sq-red { background: var(--red); }
 .sq-yellow { background: var(--yellow); }
 .sq-blue { background: var(--blue); }
-.sq-black { background: var(--block); }
 
 .links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
 .links a {

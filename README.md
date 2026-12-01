@@ -72,6 +72,7 @@ secrets.
 
 - Colours come only from the akhlus base16 palette (`theme.toml`), and all text pairs meet WCAG AAA. Accents
   are used as fills, never as text.
-- The CSP in `site/_headers` blocks all scripts and inline styles, so keep all CSS in `style.css` and add no
-  `style=""` attributes or `<style>` blocks.
+- The site's own pages have no JavaScript. The CSP in `site/_headers` allows only the scripts Cloudflare
+  injects (same-origin `/cdn-cgi/` scripts such as email obfuscation, and the Web Analytics beacon) and blocks
+  inline scripts and styles, so keep all CSS in `style.css` and add no `style=""` attributes or `<style>` blocks.
 - Deliberately left out: the phone number, the photo and the referees. Contact is `sl2110@cantab.ac.uk`.

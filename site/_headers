@@ -1,12 +1,14 @@
-# Cloudflare Pages headers. All CSS, fonts and images are same-origin and the site has no JavaScript,
-# so the policy is strict: scripts are blocked outright, and so are inline style="" attributes and <style> blocks.
+# Cloudflare Pages headers. All CSS, fonts and images are same-origin and the site's own pages have no JavaScript.
+# Scripts are allowed only for what Cloudflare injects: its same-origin /cdn-cgi/ scripts (email obfuscation)
+# and the Web Analytics beacon, which reports to cloudflareinsights.com. Inline scripts, inline style=""
+# attributes and <style> blocks stay blocked.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

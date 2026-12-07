@@ -15,7 +15,6 @@ only and has no JavaScript and no build step: `public/` is the whole deployable 
 | `public/apple-touch-icon.png`, `public/social-preview.png` | PNGs rendered with resvg (see below) |
 | `public/fonts/` | Self-hosted Inter (SIL OFL, licence alongside) |
 | `public/_headers` | Cloudflare headers: strict CSP and long-lived caching for fonts |
-| `public/_redirects` | Cloudflare redirects: the old `/cv/` page to the CV PDF |
 | `public/robots.txt`, `public/humans.txt`, `public/llms.txt`, `public/.well-known/security.txt` | Plain-text files for crawlers and people |
 | `assets/social-preview.svg` | Source of the Open Graph / Twitter card image (not deployed) |
 | `assets/favicon-preview.svg` | Preview favicon, the same grid in negative, used only by `nix run .` (not deployed) |
@@ -32,11 +31,10 @@ absolutely (`/fonts/…`, `/favicon.svg`, `/Sam-Larcombe-Tee-CV.pdf`).
 
 ## CV
 
-The site has no HTML CV: the home page links to `public/Sam-Larcombe-Tee-CV.pdf` as a download, and the old
-`/cv/` URL redirects to it. That PDF is built from `cv/cv.tex`, which is the base CV (`~/Projects/phd/cv.tex`)
-with the References section, phone number and supervisor names removed. After editing `cv/cv.tex`, run
-`nix run .#cv` to rebuild the PDF into `public/`. The PDF is committed because Cloudflare deploys `public/` as
-is.
+The site has no HTML CV: the home page links to `public/Sam-Larcombe-Tee-CV.pdf` as a download. That PDF is
+built from `cv/cv.tex`, which is the base CV (`~/Projects/phd/cv.tex`) with the References section, phone
+number and supervisor names removed. After editing `cv/cv.tex`, run `nix run .#cv` to rebuild the PDF into
+`public/`. The PDF is committed because Cloudflare deploys `public/` as is.
 
 ## Icons and social preview
 

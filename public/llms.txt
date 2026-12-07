@@ -13,7 +13,7 @@ Contact: sl2110@cantab.ac.uk.
 ## Main pages
 
 - [Home](https://samtee.uk/): about, selected work, education, tools, teaching, contact
-- [CV](https://samtee.uk/cv/): curriculum vitae, plus a downloadable PDF at https://samtee.uk/Sam-Larcombe-Tee-CV.pdf
+- [CV (PDF)](https://samtee.uk/Sam-Larcombe-Tee-CV.pdf): curriculum vitae
 
 ## Selected work
 

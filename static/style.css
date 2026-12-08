@@ -1,8 +1,26 @@
 /* De Stijl variant. Colours come only from the akhlus base16 palette. */
+
+/* Fonts, cut by `nix run .#fonts` (scripts/fonts.py): Inter for reading, Archivo at its widest for display
+   type, Lilex for code. A browser downloads a font only when the page uses it, so Lilex loads only on pages
+   with code. File names carry the version: /fonts/* is cached as immutable, so a changed file needs a new name. */
 @font-face {
   font-family: "Inter Variable";
-  src: local("Inter Variable"), url("/fonts/InterVariable.woff2") format("woff2");
+  src: local("Inter Variable"), url("/fonts/inter-4.1.woff2") format("woff2");
   font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url("/fonts/archivo-expanded-2.001.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lilex";
+  src: url("/fonts/lilex-2.700.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -22,6 +40,8 @@
   --g: 10px;
   --pad: clamp(1.1rem, 2.4vw, 2.25rem);
   --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Archivo Expanded", "Inter Variable", system-ui, sans-serif;
+  --mono: "Lilex", "Lilex Nerd Font Propo", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
@@ -156,6 +176,40 @@ body {
 .c-yel2 { grid-area: yel2; }
 .c-blu2 { grid-area: blu2; }
 .c-foot { grid-area: foot; padding-block: 1rem; }
+.c-wrh { grid-area: wrh; }
+.c-wrh .label { margin-bottom: 0; }
+/* vertical padding on the inline link makes a target of at least 24px (WCAG 2.5.8) without moving the label */
+.c-wrh .label a { padding-block: .45rem; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+/* the post cells sit in their own grid, so one to three posts always fill the row; its gaps are the lines */
+.c-wps { grid-area: wps; display: grid; gap: var(--g); min-width: 0; background: var(--line); }
+.c-blu3 { grid-area: blu3; }
+
+/* With published posts (class set by templates/index.html), Writing follows the projects, laid out like
+   Selected work but with its colour field on the right. Without, these grids are not used. */
+@media (max-width: 639px) {
+  .canvas.has-writing {
+    grid-template-areas:
+      "name name name name"
+      "red  red  red  yel"
+      "nav  nav  nav  nav"
+      "sw1  sw1  sw2  sw2"
+      "about about about about"
+      "blu  wkh  wkh  wkh"
+      "w1   w1   w1   w1"
+      "w2   w2   w2   w2"
+      "w3   w3   w3   w3"
+      "blk  blk  red2 red2"
+      "w4   w4   w4   w4"
+      "wrh  wrh  wrh  blu3"
+      "wps  wps  wps  wps"
+      "edu  edu  edu  edu"
+      "skills skills skills skills"
+      "teach teach teach teach"
+      "contact contact contact contact"
+      "yel2 blu2 blu2 blu2"
+      "foot foot foot foot";
+  }
+}
 
 @media (min-width: 640px) {
   :root { --g: 12px; }
@@ -171,6 +225,24 @@ body {
       "w1   w1   w1   w1   w1   w1"
       "w2   w2   w2   w3   w3   w3"
       "w4   w4   w4   w4   blk  blk"
+      "edu  edu  edu  skills skills skills"
+      "teach teach teach teach red2 red2"
+      "contact contact contact contact contact yel2"
+      "foot foot foot foot foot blu2";
+  }
+  .canvas.has-writing {
+    grid-template-areas:
+      "name name name name red  red"
+      "name name name name nav  nav"
+      "name name name name sw1  sw1"
+      "name name name name sw2  sw2"
+      "yel  about about about about about"
+      "blu  wkh  wkh  wkh  wkh  wkh"
+      "w1   w1   w1   w1   w1   w1"
+      "w2   w2   w2   w3   w3   w3"
+      "w4   w4   w4   w4   blk  blk"
+      "wrh  wrh  wrh  wrh  wrh  blu3"
+      "wps  wps  wps  wps  wps  wps"
       "edu  edu  edu  skills skills skills"
       "teach teach teach teach red2 red2"
       "contact contact contact contact contact yel2"
@@ -194,6 +266,20 @@ body {
       "teach teach teach teach contact contact contact contact contact contact yel2 yel2"
       "foot foot foot foot foot foot foot foot foot foot blu2 blu2";
   }
+  .canvas.has-writing {
+    grid-template-areas:
+      "name name name name name name name red  red  red  red  red"
+      "name name name name name name name nav  nav  nav  nav  nav"
+      "name name name name name name name sw1  sw1  sw1  sw2  sw2"
+      "yel  yel  about about about about about about about blu blu blu"
+      "wkh  wkh  w1   w1   w1   w1   w1   w1   w2   w2   w2   w2"
+      "blk  blk  w3   w3   w3   w3   w3   w4   w4   w4   w4   w4"
+      "wrh  wrh  wps  wps  wps  wps  wps  wps  wps  wps  blu3 blu3"
+      "edu  edu  edu  edu  skills skills skills skills skills red2 red2 red2"
+      "teach teach teach teach contact contact contact contact contact contact yel2 yel2"
+      "foot foot foot foot foot foot foot foot foot foot blu2 blu2";
+  }
+  .c-wps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .c-name { min-height: 30rem; }
   .c-red { min-height: 16rem; }
   .c-about .lede { max-width: 38ch; }
@@ -202,21 +288,31 @@ body {
 /* ---------- type ---------- */
 
 /* Zoom (WCAG 1.4.4): browser zoom narrows the viewport in CSS px, so a size made only of vw never grows.
+   The name's sizes are set for Archivo expanded, where LARCOMBE is 7.5em wide (Inter's 5.5em x 0.74).
    Reading text is set in rem, stepping up at 640px, so it doubles at 200% zoom. The name and the nav keep
    a vw cap so they still fit their cells when the text size alone is raised; the name gets a rem term so
    it grows with zoom as far as its cell allows. */
 
 h1, h2, h3 { color: var(--ink); margin: 0; }
 
+/* Display type: Archivo expanded for the name, labels, nav, switches and titles; body text stays in Inter. */
+h1, .site-name, .label, .work h3, .post-title, .article-head h1, .prose h2, .switch,
+:root:not([data-layout="plain"]) .c-nav a { font-family: var(--display); }
+/* capital forms (punctuation raised to cap height) only on text that is always set in capitals */
+.c-name h1, .site-name, .switch, .num,
+:root:not([data-layout="plain"]) :is(.label, .meta, .c-nav a, .links a) { font-feature-settings: "case"; }
+/* tabular digits, so dates line up */
+.meta, time { font-variant-numeric: tabular-nums; }
+
 h1 {
-  font-size: min(clamp(2.4rem, 2.5rem + 3.85vw, 7rem), 9vw);
+  font-size: min(clamp(1.75rem, 1.85rem + 2.8vw, 5.15rem), 6.6vw);
   font-weight: 900;
   line-height: .88;
   letter-spacing: -.015em;
   text-transform: uppercase;
 }
 @media (max-width: 639px) {
-  h1 { font-size: min(clamp(2.4rem, 12.5vw, 4.5rem), 14vw); }
+  h1 { font-size: min(clamp(1.75rem, 9.2vw, 3.3rem), 10.3vw); }
   .c-name { min-height: 15rem; }
 }
 
@@ -314,6 +410,7 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
 .sq-red { background: var(--red); }
 .sq-yellow { background: var(--yellow); }
 .sq-blue { background: var(--blue); }
+.sq-ink { background: var(--ink); }
 
 .links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
 .links a {
@@ -411,38 +508,54 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
   background: none;
 }
 
-[data-layout="plain"] .c-name { display: flex; min-height: 0; border-top: 0; padding: 1.5rem 0 0; }
-[data-layout="plain"] h1 { font-size: min(2.5rem, 11vw); line-height: 1.05; letter-spacing: -.01em; }
+/* The masthead: a small bar of switches at the top right, then the name, the strip and the nav. On the home
+   page the switches follow the nav in the DOM (the grid needs that order), so they follow it in the tab order
+   too; Markdown pages (templates/base.html) put them first. */
+[data-layout="plain"] .masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "sw" "name" "strip" "nav";
+}
+[data-layout="plain"] .c-name { grid-area: name; display: flex; min-height: 0; border-top: 0; padding: .5rem 0 1.5rem; }
+[data-layout="plain"] h1 { font-size: min(2.5rem, 8.1vw); line-height: 1.05; letter-spacing: -.01em; }
 [data-layout="plain"] h1 br { display: none; }
-/* the grid's red, yellow and blue, as one ruled strip under the name */
-[data-layout="plain"] .c-name::after {
+/* the grid's red, yellow and blue, as one ruled strip under the name, across the column */
+[data-layout="plain"] .masthead::after {
   content: "";
-  display: block;
+  grid-area: strip;
   height: .9rem;
-  margin-top: 1.5rem;
   background: linear-gradient(90deg,
     var(--red) 0 46%, var(--line) 46% 48%,
     var(--yellow) 48% 72%, var(--line) 72% 74%,
     var(--blue) 74% 100%);
 }
 
-[data-layout="plain"] .c-nav { border-top: 0; padding: 1.25rem 0 .75rem; }
+[data-layout="plain"] .c-nav { grid-area: nav; border-top: 0; padding: 1.25rem 0 1.75rem; }
 
-/* the switches sit in a row under the nav, as plain controls: square and label, no colour fields */
-[data-layout="plain"] .switches { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-bottom: 1.5rem; }
+/* the switches: plain controls in the label type, square and label, no colour fields */
+[data-layout="plain"] .switches {
+  grid-area: sw;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 1.5rem;
+  padding-top: 1rem;
+}
 [data-layout="plain"] .c-sw1,
-[data-layout="plain"] .c-sw2 { border-top: 0; padding: 0; }
+[data-layout="plain"] .c-sw2 { min-height: 0; border-top: 0; padding: 0; }
 [data-layout="plain"] .switch,
 [data-layout="plain"] #layout-toggle[aria-pressed="true"],
 [data-layout="plain"] #theme-toggle[aria-pressed="true"] {
+  min-height: 2rem;
   padding: 0;
   background: none;
   color: var(--ink);
-  font-size: .95rem;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
-[data-layout="plain"] .switch::before { width: .9em; height: .9em; border-width: 2px; }
+[data-layout="plain"] .switch::before { width: 1em; height: 1em; border-width: 2px; }
 [data-layout="plain"] .switch:focus-visible { outline-offset: 3px; }
 [data-layout="plain"] .c-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
 [data-layout="plain"] .c-nav a {
@@ -482,12 +595,144 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
 [data-layout="plain"] .c-wkh { display: block; padding-bottom: 0; }
 [data-layout="plain"] .work { border-top-width: 2px; }
 [data-layout="plain"] .c-wkh + .work { border-top: 0; }
+[data-layout="plain"] .c-wrh { padding-bottom: 0; }
+[data-layout="plain"] .c-wrh .label { margin-bottom: 0; }
+[data-layout="plain"] .c-wps { display: block; background: none; }
+[data-layout="plain"] .c-wps > .work:first-child { border-top: 0; }
 [data-layout="plain"] .work h3 { font-size: 1.375rem; }
 [data-layout="plain"] .meta { font-size: .95rem; letter-spacing: 0; text-transform: none; }
 [data-layout="plain"] .links a { font-size: .95rem; letter-spacing: 0; text-transform: none; }
 
 [data-layout="plain"] .email { font-size: 1.5rem; }
 [data-layout="plain"] .c-foot { padding: 1.5rem 0 2rem; }
+
+/* ---------- lists of posts: the home page's Writing cell and /blog/ ---------- */
+
+.post-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.post-item + .post-item { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--line); }
+.post-item .meta { margin-bottom: .4rem; }
+.post-item p:last-child { margin-bottom: 0; }
+.post-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin: 0 0 .5rem;
+}
+.post-title a { text-decoration-thickness: 3px; }
+@media (min-width: 640px) { .post-title { font-size: 1.375rem; } }
+
+/* ---------- Markdown pages (templates/base.html): always the plain layout ---------- */
+
+.site-name {
+  margin: 0;
+  font-size: min(2.5rem, 8.1vw);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.site-name a { text-decoration: none; }
+.site-name a:hover, .site-name a:focus-visible { background: none; text-decoration: underline; text-decoration-thickness: 4px; }
+.c-nav a[aria-current] { text-decoration-thickness: 4px; }
+
+.article-head { margin-bottom: 2rem; }
+[data-layout="plain"] .article-head h1 {
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-transform: none;
+  margin: 0 0 1rem;
+}
+@media (min-width: 640px) { [data-layout="plain"] .article-head h1 { font-size: 2.5rem; } }
+.article-head .meta { margin-bottom: .75rem; }
+
+.prose p, .prose ul, .prose ol, .prose dl, .prose blockquote, .prose pre, .prose table { margin: 0 0 1.25rem; }
+.prose h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  margin: 2.5rem 0 1rem;
+}
+/* the same square as the section labels */
+.prose h2::before {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: .6em;
+  margin-right: .45em;
+  background: var(--ink);
+}
+.prose h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.25; margin: 2rem 0 .75rem; }
+.prose h4 { font-size: 1rem; font-weight: 800; margin: 1.5rem 0 .5rem; }
+.prose ul { list-style: square; padding-left: 1.4rem; }
+.prose ol { padding-left: 1.6rem; }
+.prose li { margin: .35rem 0; }
+.prose li > ul, .prose li > ol { margin: .35rem 0 0; }
+.prose li::marker { color: var(--ink); }
+/* square bullets cycle through the grid's colours: black, red, yellow, blue (decorative, so no contrast need) */
+.prose ul > li:nth-child(4n+2)::marker { color: var(--red); }
+.prose ul > li:nth-child(4n+3)::marker { color: var(--yellow); }
+.prose ul > li:nth-child(4n+4)::marker { color: var(--blue); }
+.prose img { display: block; max-width: 100%; height: auto; }
+
+.prose blockquote { margin-left: 0; margin-right: 0; padding: .25rem 0 .25rem 1.25rem; border-left: 6px solid var(--yellow); }
+.prose blockquote > :last-child { margin-bottom: 0; }
+/* GitHub-style alerts: the type is written out, so it is not carried by the colour of the rule alone */
+.prose [class^="markdown-alert-"]::before {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.prose .markdown-alert-note { border-left-color: var(--blue); }
+.prose .markdown-alert-note::before { content: "Note"; }
+.prose .markdown-alert-tip { border-left-color: var(--blue); }
+.prose .markdown-alert-tip::before { content: "Tip"; }
+.prose .markdown-alert-important::before { content: "Important"; }
+.prose .markdown-alert-warning::before { content: "Warning"; }
+.prose .markdown-alert-caution { border-left-color: var(--red); }
+.prose .markdown-alert-caution::before { content: "Caution"; }
+
+.prose code { font-family: var(--mono); font-size: .9em; font-variant-ligatures: none; }
+.prose :not(pre) > code { padding: .1em .35em; background: var(--wall); color: var(--ink); }
+/* Code blocks are black fields in both themes; giallo.css (generated) colours the tokens. Long lines wrap
+   rather than scroll, so nothing is out of reach of the keyboard or lost at narrow widths and large text. */
+.prose pre {
+  padding: 1rem 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #000000;
+  color: #ffffff;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.prose pre code { font-size: inherit; }
+.giallo-l { display: inline-block; min-height: 1lh; width: 100%; }
+.giallo-ln { display: inline-block; user-select: none; margin-right: .4em; padding: .4em; min-width: 3ch; text-align: right; }
+
+.prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.prose th { text-align: left; font-weight: 800; color: var(--ink); border-bottom: 3px solid var(--ink); }
+/* cells may break long words, so a table fits a narrow screen at large text sizes instead of being clipped */
+.prose th, .prose td { padding: .5rem .75rem .5rem 0; vertical-align: top; overflow-wrap: anywhere; }
+.prose td { border-bottom: 2px solid var(--line); }
+
+.prose hr { height: 6px; margin: 2.5rem 0; border: 0; background: var(--line); }
+
+.footnotes { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 2px solid var(--line); font-size: .95rem; }
+.footnotes ol { padding-left: 1.6rem; }
+.footnote-reference a { text-decoration: none; }
+
+.post-nav { display: grid; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 6px solid var(--line); }
+.post-nav p { margin: 0; }
+.post-nav .meta { display: block; margin-bottom: .2rem; }
+.feed-link { margin-top: 2.5rem; }
 
 /* ---------- accessibility modes ---------- */
 

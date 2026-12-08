@@ -1,0 +1,12 @@
+{#- One entry in a list of posts: date, linked title and, if `with_description`, the description.
+    `level` is the heading level, so the list fits the outline of the page it sits in.
+    Use: {{<post_item post={page} level={3} with_description={false} />}} -#}
+{% component post_item(post: map, level: integer = 2, with_description: bool = true) %}
+<li class="post-item">
+  <p class="meta"><time datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time></p>
+  <h{{ level }} class="post-title"><a href="{{ post.path | safe }}">{{ post.title }}</a></h{{ level }}>
+  {%- if with_description and post.description %}
+  <p>{{ post.description }}</p>
+  {%- endif %}
+</li>
+{% endcomponent post_item %}

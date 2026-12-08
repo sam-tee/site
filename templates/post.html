@@ -1,0 +1,29 @@
+{#- A blog post: content/blog/<slug>.md. Like page.html, with the date and links to the next and previous posts. -#}
+{% extends "base.html" %}
+{% block content %}
+<article class="article">
+  <header class="article-head">
+    <p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") }}</time>
+      {%- if page.updated and page.updated != page.date %} · updated <time datetime="{{ page.updated }}">{{ page.updated | date(format="%-d %B %Y") }}</time>{% endif %}
+      · {{ page.reading_time }} min read</p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="lede">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+  <div class="prose">
+{{ page.content | safe }}
+  </div>
+</article>
+{%- if page.higher or page.lower %}
+<nav class="post-nav" aria-label="More writing">
+  {#- sorted by date, newest first: `lower` is the newer post, `higher` the older -#}
+  {%- if page.lower %}
+  <p><span class="meta">Newer</span> <a href="{{ page.lower.path | safe }}">{{ page.lower.title }}</a></p>
+  {%- endif %}
+  {%- if page.higher %}
+  <p><span class="meta">Older</span> <a href="{{ page.higher.path | safe }}">{{ page.higher.title }}</a></p>
+  {%- endif %}
+</nav>
+{%- endif %}
+{% endblock content %}

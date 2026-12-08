@@ -1,0 +1,20 @@
+{#- The blog index, /blog/: every post, newest first. -#}
+{% extends "base.html" %}
+{% block content %}
+<header class="article-head">
+  <h1>{{ section.title }}</h1>
+  {%- if section.description %}
+  <p class="lede">{{ section.description }}</p>
+  {%- endif %}
+</header>
+{%- if section.pages %}
+<ol class="post-list">
+  {%- for post in section.pages %}
+  {{<post_item post={post} level={2} />}}
+  {%- endfor %}
+</ol>
+{%- else %}
+<p>Nothing published yet.</p>
+{%- endif %}
+<p class="feed-link"><a href="/blog/atom.xml">Subscribe with the Atom feed</a></p>
+{% endblock content %}

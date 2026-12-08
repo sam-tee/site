@@ -1,0 +1,84 @@
+{#- Base for every Markdown page: the plain layout, fixed (layout.js leaves data-layout alone when
+    data-layout-fixed is set), with the same masthead as the home page in plain mode and only the theme switch.
+    Title and description come from the page or section; child templates fill the `content` block. -#}
+{%- if page is defined -%}
+  {%- set page_title = page.title -%}
+  {%- set page_description = page.description or config.description -%}
+  {%- set og_type = "article" -%}
+{%- else -%}
+  {%- set page_title = section.title -%}
+  {%- set page_description = section.description or config.description -%}
+  {%- set og_type = "website" -%}
+{%- endif -%}
+<!doctype html>
+<html lang="en-GB" data-layout="plain" data-layout-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- block head %}
+<title>{{ page_title }} · {{ config.title }}</title>
+<meta name="description" content="{{ page_description }}">
+<meta name="author" content="{{ config.author }}">
+<link rel="canonical" href="{{ current_url | safe }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:url" content="{{ current_url | safe }}">
+<meta property="og:image" content="{{ get_url(path='social-preview.png') }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A De Stijl grid of thick black lines with red, yellow and blue fields, with the name Sam Larcombe Tee in heavy black capitals.">
+<meta name="twitter:card" content="summary_large_image">
+{%- endblock head %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/{% if config.mode == "serve" %}favicon-preview.svg{% else %}favicon.svg{% endif %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-4.1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-expanded-2.001.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/giallo.css">
+<link rel="alternate" type="application/atom+xml" title="Sam Larcombe Tee: writing" href="/blog/atom.xml">
+<script src="/layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="canvas">
+
+  <header class="masthead">
+
+  {#- first in the DOM, as it is first on screen: the bar above the name -#}
+  <div class="switches" role="group" aria-label="Display">
+    <div class="cell c-sw2"><button class="switch" id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button></div>
+  </div>
+
+  <div class="cell c-name">
+    <p class="site-name"><a href="/">Sam Larcombe Tee</a></p>
+  </div>
+
+  <nav class="cell c-nav" aria-label="Links">
+    <ul>
+      <li><a href="/blog/"{% if current_path is starting_with(pat="/blog/") %} aria-current="{% if current_path == "/blog/" %}page{% else %}true{% endif %}"{% endif %}><span class="sq sq-ink" aria-hidden="true"></span>Writing</a></li>
+      <li><a href="/Sam-Larcombe-Tee-CV.pdf" download><span class="sq sq-red" aria-hidden="true"></span>CV (PDF)</a></li>
+      <li><a href="https://git.samtee.party/sam-tee"><span class="sq sq-yellow" aria-hidden="true"></span>Git</a></li>
+      <li><a href="mailto:sl2110@cantab.ac.uk"><span class="sq sq-blue" aria-hidden="true"></span>Email</a></li>
+    </ul>
+  </nav>
+
+  </header>
+
+  <main class="cell c-main" id="content" tabindex="-1">
+{% block content %}{% endblock content %}
+  </main>
+
+  <footer class="cell c-foot">
+    <p>© {{ now() | date(format="%Y") }} Sam Larcombe Tee · <a href="/">Home</a> · <a href="/blog/atom.xml">Feed</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

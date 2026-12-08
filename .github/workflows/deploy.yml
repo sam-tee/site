@@ -9,7 +9,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # No build step: public/ is the whole deployable site.
+      # The same build as Cloudflare's: scripts/build.sh installs the pinned Zola. As main: no drafts.
+      - name: Build
+        run: bash scripts/build.sh
+        env:
+          CF_PAGES_BRANCH: main
+
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:

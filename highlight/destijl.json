@@ -1,0 +1,30 @@
+{
+  "name": "destijl",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#000000",
+    "editor.foreground": "#ffffff"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment", "string.comment"],
+      "settings": { "foreground": "#e7e7e7", "fontStyle": "italic" }
+    },
+    {
+      "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.operator.new", "keyword.operator.logical", "keyword.operator.expression", "variable.language"],
+      "settings": { "foreground": "#F8D353" }
+    },
+    {
+      "scope": ["string", "punctuation.definition.string", "constant.numeric", "constant.language", "constant.character", "constant.other", "support.constant", "markup.inline.raw"],
+      "settings": { "foreground": "#5EB0FC" }
+    },
+    {
+      "scope": ["entity.name.function", "support.function", "entity.name.type", "entity.name.class", "support.type", "support.class", "entity.name.tag", "markup.heading", "markup.bold"],
+      "settings": { "foreground": "#ffffff", "fontStyle": "bold" }
+    },
+    {
+      "scope": ["markup.italic"],
+      "settings": { "fontStyle": "italic" }
+    }
+  ]
+}

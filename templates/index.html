@@ -1,3 +1,7 @@
+{#- The hand-written home page. The only templating: the Writing link and cell, which appear once the blog
+    has a published post, the feed link, and the preview favicon under `zola serve`. -#}
+{%- set blog = get_section(path="blog/_index.md") -%}
+{%- set has_writing = blog.pages | length > 0 -%}
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -26,15 +30,19 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f0f0f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/{% if config.mode == "serve" %}favicon-preview.svg{% else %}favicon.svg{% endif %}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="layout.js"></script>
+<link rel="preload" href="/fonts/inter-4.1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-expanded-2.001.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/layout.js"></script>
+{%- if has_writing %}
+<link rel="alternate" type="application/atom+xml" title="Sam Larcombe Tee: writing" href="/blog/atom.xml">
+{%- endif %}
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div class="canvas">
+<div class="canvas{% if has_writing %} has-writing{% endif %}">
 
   <header class="masthead">
 
@@ -46,6 +54,9 @@
 
   <nav class="cell c-nav" aria-label="Links">
     <ul>
+      {%- if has_writing %}
+      <li><a href="/blog/"><span class="sq sq-ink" aria-hidden="true"></span>Writing</a></li>
+      {%- endif %}
       <li><a href="/Sam-Larcombe-Tee-CV.pdf" download><span class="sq sq-red" aria-hidden="true"></span>CV (PDF)</a></li>
       <li><a href="https://git.samtee.party/sam-tee"><span class="sq sq-yellow" aria-hidden="true"></span>Git</a></li>
       <li><a href="mailto:sl2110@cantab.ac.uk"><span class="sq sq-blue" aria-hidden="true"></span>Email</a></li>
@@ -102,7 +113,27 @@
       <h3><a href="https://git.samtee.party/sam-tee/dendrix">dendrix</a></h3>
       <p>One Nix flake that defines eight machines and more than 25 self-hosted services, including the Git server behind this work, with nightly CI pushing builds to my own binary cache.</p>
     </article>
+{% if has_writing %}
+    {#- laid out like Selected work: a label cell linking to /blog/, a cell per post (up to three, sharing the
+        row) whose title links to it, and a blue field -#}
+    <div class="cell c-wrh">
+      <h2 class="label" id="writing"><a href="/blog/">Writing</a></h2>
+    </div>
 
+    <div class="c-wps">
+      {%- for post in blog.pages[:3] %}
+      <article class="cell work post-cell">
+        <p class="meta"><time datetime="{{ post.date }}">{{ post.date | date(format="%-d %B %Y") }}</time></p>
+        <h3><a href="{{ post.path | safe }}">{{ post.title }}</a></h3>
+        {%- if post.description %}
+        <p>{{ post.description }}</p>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+
+    <div class="cell field blue c-blu3" aria-hidden="true"></div>
+{% endif %}
     <section class="cell c-edu" aria-labelledby="edu-h">
       <h2 class="label" id="edu-h">Education</h2>
       <p><strong>University of Cambridge</strong><br>MSci and BA, Natural Sciences (Physics)<br>First Class Honours · 2022–26</p>

@@ -1,7 +1,7 @@
 /* 404 page. Colours from the akhlus base16 palette. */
 @font-face {
   font-family: "Inter Variable";
-  src: local("Inter Variable"), url("/fonts/InterVariable.woff2") format("woff2");
+  src: local("Inter Variable"), url("/fonts/inter-4.1.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }

@@ -1,0 +1,35 @@
+# Zola config. The home page (templates/index.html) is hand-written; Markdown in content/ renders through the
+# plain-layout templates. Cloudflare Pages runs `zola build`: see README.md.
+base_url = "https://samtee.uk"
+title = "Sam Larcombe Tee"
+description = "Writing by Sam Larcombe Tee: physics, AI for medical imaging, scientific computing and reproducible infrastructure."
+default_language = "en-GB"
+author = "Sam Larcombe Tee"
+
+compile_sass = false
+build_search_index = false
+minify_html = false
+
+# One Atom feed for the blog section (see content/blog/_index.md), not a site-wide one.
+generate_feeds = false
+feed_filenames = ["atom.xml"]
+
+generate_sitemap = true
+# static/robots.txt is hand-written
+generate_robots_txt = false
+
+[markdown]
+smart_punctuation = true
+bottom_footnotes = true
+definition_list = true
+github_alerts = true
+lazy_async_image = true
+insert_anchor_links = "none"
+
+# Class-based, not inline: the CSP blocks style="" attributes. Zola writes the colours to giallo.css in the
+# build output. The theme (highlight/destijl.json) uses only akhlus colours that meet AAA on black.
+[markdown.highlighting]
+style = "class"
+theme = "destijl"
+extra_themes = ["highlight/destijl.json"]
+error_on_missing_language = true

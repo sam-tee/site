@@ -72,12 +72,8 @@ are enabled for all branches, pushing it gives a `*.pages.dev` preview. Pages pr
 |---|---|
 | Production branch | `main` |
 | Framework preset | None |
-| Build command | none (leave empty) |
+| Build command | `[ -f scripts/build.sh ] \|\| exit 0; bash scripts/build.sh` |
 | Build output directory | `public` |
-
-`.github/workflows/deploy.yml` is a manual fallback (`workflow_dispatch`) that uploads `public/` with Wrangler
-(`pages deploy public --project-name=samtee`). It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
-secrets.
 
 ## Notes
 

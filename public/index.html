@@ -23,20 +23,24 @@
 <meta name="twitter:description" content="Sam Larcombe Tee: physics graduate (MSci, Cambridge) working on AI for medical imaging, scientific computing and reproducible infrastructure.">
 <meta name="twitter:image" content="https://samtee.uk/social-preview.png">
 <meta name="twitter:image:alt" content="A De Stijl grid of thick black lines with red, yellow and blue fields. The name Sam Larcombe Tee is set in heavy black capitals, above the lines “Physics graduate · MSci, Cambridge” and “AI for medical imaging · samtee.uk”.">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f0f0f0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f0f0f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="layout.js"></script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <div class="canvas">
 
-  <header class="cell c-name">
-    <h1>Sam<br>Larcombe<br>Tee</h1>
-  </header>
+  <header class="masthead">
+
+  <div class="cell c-name">
+    <h1>Sam <br>Larcombe <br>Tee</h1>
+  </div>
 
   <div class="cell field red c-red" aria-hidden="true"></div>
 
@@ -47,6 +51,13 @@
       <li><a href="mailto:sl2110@cantab.ac.uk"><span class="sq sq-blue" aria-hidden="true"></span>Email</a></li>
     </ul>
   </nav>
+
+  <div class="switches" role="group" aria-label="Display">
+    <div class="cell c-sw1"><button class="switch" id="layout-toggle" type="button" aria-pressed="false" hidden>Plain layout</button></div>
+    <div class="cell c-sw2"><button class="switch" id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button></div>
+  </div>
+
+  </header>
 
   <main class="contents">
 
@@ -62,7 +73,6 @@
 
     <div class="cell c-wkh">
       <h2 class="label" id="work">Selected work</h2>
-      <p class="count" aria-hidden="true">04</p>
     </div>
 
     <article class="cell c-w1 work">

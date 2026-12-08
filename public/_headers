@@ -1,4 +1,5 @@
-# Cloudflare Pages headers. All CSS, fonts and images are same-origin and the site's own pages have no JavaScript.
+# Cloudflare Pages headers. All CSS, fonts, images and scripts are same-origin; the site's own JavaScript is
+# layout.js, the layout and theme switches, which script-src 'self' covers.
 # Scripts are allowed only for what Cloudflare injects: its same-origin /cdn-cgi/ scripts (email obfuscation)
 # and the Web Analytics beacon, which reports to cloudflareinsights.com. Inline scripts, inline style=""
 # attributes and <style> blocks stay blocked.

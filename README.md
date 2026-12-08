@@ -1,14 +1,16 @@
 # samtee.uk
 
 Personal site for Sam Larcombe Tee, deployed to **https://samtee.uk**. It is a hand-written static site in a
-De Stijl style: a full-bleed Mondrian grid of heavy black lines with red, yellow and blue fields. It is light
-only and has no JavaScript and no build step: `public/` is the whole deployable site.
+De Stijl style: a full-bleed Mondrian grid of heavy black lines with red, yellow and blue fields. It has no
+build step: `public/` is the whole deployable site. Two buttons switch to a plain single-column layout and to a
+dark theme (see Notes); without JavaScript they are hidden and visitors get the grid in their system theme.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `public/index.html`, `public/style.css` | Home page and the stylesheet shared by every page |
+| `public/layout.js` | The plain layout and dark theme switches: the site's only script |
 | `public/Sam-Larcombe-Tee-CV.pdf` | The CV, linked from the home page as a download |
 | `public/404.html`, `public/404.css` | Page served for unknown paths |
 | `public/favicon.svg` | Mondrian favicon; T3 Code also finds it here as the project icon |
@@ -75,9 +77,28 @@ secrets.
 
 - Colours come only from the akhlus base16 palette (`theme.toml`), and all text pairs meet WCAG AAA. Accents
   are used as fills, never as text.
-- The site's own pages have no JavaScript. The CSP in `public/_headers` allows only the scripts Cloudflare
-  injects: same-origin `/cdn-cgi/` scripts such as email obfuscation, the Web Analytics beacon, and the inline
-  bot-detection script, which carries a fixed nonce that Cloudflare copies from the header. Inline styles stay
-  blocked, so keep all CSS in `style.css` and add no `style=""` attributes or `<style>` blocks.
+- Set reading text in `rem`, not `vw`: browser zoom narrows the viewport, so `vw`-only sizes never grow (WCAG
+  1.4.4). Only the name and the nav use `vw`, capped so they fit their cells at large text
+  sizes.
+- To do (accessibility): the CV PDF is untagged (`pdfinfo` reports `Tagged: no`), so screen readers get its text
+  but no headings or lists. It is the only full CV now that the HTML CV is gone. Either tag it from `cv/cv.tex`
+  (LaTeX tagging may clash with `ocgcolorlinks`, `titlesec` or pdfTeX, so check a test build with `pdfinfo`) or
+  restore an HTML CV.
+- Dark theme: `style.css` follows `prefers-color-scheme` unless `data-theme` is set on `<html>`, so the two
+  dark variable blocks there must stay identical. Dark grey cells (base01) sit between black lines (base00), so
+  the grid stays drawn without light lines glaring on black.
+- Switches: `layout.js` toggles `data-layout="plain"` and `data-theme="dark"|"light"` on `<html>`, remembers each
+  choice in `localStorage` and applies it before first paint. The buttons (`aria-pressed`) sit in two grid cells
+  under the nav, inside the `<header>`, and follow the nav links in the tab order. Switched on, a cell becomes a
+  colour field (yellow for plain, blue for dark) and its square fills in. Without JavaScript the buttons stay
+  hidden and the cells are empty white rectangles.
+- Plain layout: in `style.css` the `[data-layout="plain"]` rules turn the grid into one 44rem column in DOM
+  order: no colour fields, sentence-case headings, larger text, and black rules between sections. Keep both
+  layouts, in both themes, in mind when editing the HTML or CSS.
+- The site's only JavaScript is `layout.js`, which `script-src 'self'` covers. Otherwise the CSP in
+  `public/_headers` allows only the scripts Cloudflare injects: same-origin `/cdn-cgi/` scripts such as email
+  obfuscation, the Web Analytics beacon, and the inline bot-detection script, which carries a fixed nonce that
+  Cloudflare copies from the header. Inline styles stay blocked, so keep all CSS in `style.css` and add no
+  `style=""` attributes or `<style>` blocks.
 - Deliberately left out: the phone number, the photo, the referees and supervisor names. Marks appear only in
   the CV PDF. Contact is `sl2110@cantab.ac.uk`.

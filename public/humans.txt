@@ -7,6 +7,6 @@ Source: https://git.samtee.party/sam-tee/site
 
 /* SITE */
 Standards: HTML, CSS
-Components: Hand-written static HTML and CSS, no JavaScript
+Components: Hand-written static HTML and CSS, and one small script for the layout and theme switches
 Typeface: Inter
 Hosting: Cloudflare Pages

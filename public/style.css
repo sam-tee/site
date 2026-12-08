@@ -22,12 +22,40 @@
   --g: 10px;
   --pad: clamp(1.1rem, 2.4vw, 2.25rem);
   --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* light only: the composition is a white canvas with black lines, whatever the system theme */
   color-scheme: light;
 }
 
+/* Dark theme (akhlus dark: base00/01/02/05/07 + base08, base0A, base0D). It follows the system unless
+   layout.js has set data-theme. The two blocks must match. Dark grey cells between black lines keep the grid
+   drawn without the glare of light lines on black; the black field takes the line colour, as in light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall: #000000;
+    --paper: #202020;
+    --line: #000000;
+    --ink: #ffffff;
+    --text: #e7e7e7;
+    --yellow: #F8D353;
+    --block: #000000;
+    --on-accent: #000000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall: #000000;
+  --paper: #202020;
+  --line: #000000;
+  --ink: #ffffff;
+  --text: #e7e7e7;
+  --yellow: #F8D353;
+  --block: #000000;
+  --on-accent: #000000;
+  color-scheme: dark;
+}
+
+/* after the theme blocks, and specific enough to beat them */
 @media (prefers-contrast: more) {
-  :root { --text: var(--ink); }
+  :root:root:root { --text: var(--ink); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -42,6 +70,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-x: clip;
+  /* break an over-long word (a URL, or anything at a large text size) rather than let body clip it */
+  overflow-wrap: break-word;
 }
 
 .skip {
@@ -53,7 +83,7 @@ body {
   color: var(--on-accent);
   font-weight: 800;
   padding: .75rem 1rem;
-  border: 3px solid var(--line);
+  border: 3px solid var(--on-accent);
 }
 .skip:focus { top: 1rem; }
 
@@ -66,6 +96,7 @@ body {
     "name name name name"
     "red  red  red  yel"
     "nav  nav  nav  nav"
+    "sw1  sw1  sw2  sw2"
     "about about about about"
     "blu  wkh  wkh  wkh"
     "w1   w1   w1   w1"
@@ -87,7 +118,8 @@ body {
 /* Full bleed, as in Mondrian: the black lines run off the edges of the page
    and the outer cells are cut by the edge rather than framed. */
 
-.contents { display: contents; }
+/* grouping elements that the grid sees through: their children are the cells */
+.contents, .masthead { display: contents; }
 
 .cell {
   background: var(--paper);
@@ -103,10 +135,14 @@ body {
 .c-name { grid-area: name; display: flex; flex-direction: column; justify-content: flex-end; }
 .c-red { grid-area: red; }
 .c-nav { grid-area: nav; }
+.switches { display: contents; }
+.c-sw1 { grid-area: sw1; }
+.c-sw2 { grid-area: sw2; }
 .c-yel { grid-area: yel; }
 .c-about { grid-area: about; }
 .c-blu { grid-area: blu; }
-.c-wkh { grid-area: wkh; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.c-wkh { grid-area: wkh; }
+.c-wkh .label { margin-bottom: 0; }
 .c-w1 { grid-area: w1; }
 .c-w2 { grid-area: w2; }
 .c-blk { grid-area: blk; }
@@ -128,6 +164,8 @@ body {
     grid-template-areas:
       "name name name name red  red"
       "name name name name nav  nav"
+      "name name name name sw1  sw1"
+      "name name name name sw2  sw2"
       "yel  about about about about about"
       "blu  wkh  wkh  wkh  wkh  wkh"
       "w1   w1   w1   w1   w1   w1"
@@ -148,6 +186,7 @@ body {
     grid-template-areas:
       "name name name name name name name red  red  red  red  red"
       "name name name name name name name nav  nav  nav  nav  nav"
+      "name name name name name name name sw1  sw1  sw1  sw2  sw2"
       "yel  yel  about about about about about about about blu blu blu"
       "wkh  wkh  w1   w1   w1   w1   w1   w1   w2   w2   w2   w2"
       "blk  blk  w3   w3   w3   w3   w3   w4   w4   w4   w4   w4"
@@ -162,17 +201,22 @@ body {
 
 /* ---------- type ---------- */
 
+/* Zoom (WCAG 1.4.4): browser zoom narrows the viewport in CSS px, so a size made only of vw never grows.
+   Reading text is set in rem, stepping up at 640px, so it doubles at 200% zoom. The name and the nav keep
+   a vw cap so they still fit their cells when the text size alone is raised; the name gets a rem term so
+   it grows with zoom as far as its cell allows. */
+
 h1, h2, h3 { color: var(--ink); margin: 0; }
 
 h1 {
-  font-size: clamp(2.4rem, 7vw, 7rem);
+  font-size: min(clamp(2.4rem, 2.5rem + 3.85vw, 7rem), 9vw);
   font-weight: 900;
   line-height: .88;
   letter-spacing: -.015em;
   text-transform: uppercase;
 }
 @media (max-width: 639px) {
-  h1 { font-size: clamp(2.4rem, 12.5vw, 4.5rem); }
+  h1 { font-size: min(clamp(2.4rem, 12.5vw, 4.5rem), 14vw); }
   .c-name { min-height: 15rem; }
 }
 
@@ -189,24 +233,15 @@ p { margin: 0 0 1rem; max-width: 68ch; }
 p:last-child { margin-bottom: 0; }
 
 .lede {
-  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-size: 1.2rem;
   line-height: 1.35;
   font-weight: 600;
   letter-spacing: -.01em;
   color: var(--ink);
 }
 
-.count {
-  font-size: clamp(3.5rem, 7vw, 6.5rem);
-  font-weight: 900;
-  line-height: .8;
-  letter-spacing: -.05em;
-  color: var(--ink);
-  margin: 0;
-}
-
 .work h3 {
-  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -.02em;
@@ -227,6 +262,10 @@ p:last-child { margin-bottom: 0; }
   background: var(--ink);
   color: var(--paper);
   text-align: center;
+}
+@media (min-width: 640px) {
+  .lede { font-size: 1.4rem; }
+  .work h3 { font-size: 1.375rem; }
 }
 .tags { font-size: .9rem; font-weight: 600; color: var(--ink); }
 
@@ -265,6 +304,10 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
+  overflow-wrap: anywhere; /* a flex item: break-word alone would not let a long word wrap */
+}
+@media (min-width: 640px) {
+  .c-nav a { font-size: min(clamp(1.3rem, 2vw, 1.9rem), 3.4vw); }
 }
 .c-nav a:hover, .c-nav a:focus-visible { background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; }
 .sq { width: .75em; height: .75em; flex: none; }
@@ -278,7 +321,7 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
   align-items: center;
   min-height: 2.75rem;
   padding: 0 1rem;
-  border: 3px solid var(--line);
+  border: 3px solid var(--ink);
   font-size: .8rem;
   font-weight: 800;
   letter-spacing: .14em;
@@ -287,7 +330,7 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
 }
 
 .email {
-  font-size: clamp(1.35rem, 3vw, 2.75rem);
+  font-size: 2rem;
   font-weight: 900;
   letter-spacing: -.03em;
   line-height: 1.1;
@@ -295,8 +338,156 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
   overflow-wrap: anywhere;
 }
 .email a { text-decoration-thickness: 4px; }
+@media (min-width: 640px) {
+  .email { font-size: 2.5rem; }
+}
 
 .c-foot p { font-size: .85rem; font-weight: 600; color: var(--ink); }
+
+/* ---------- display switches ---------- */
+
+/* Two cells of the grid under the nav. Each button fills its cell; switched on, the cell becomes a colour
+   field (yellow for plain, blue for dark) and its square fills in, so the state never rests on colour alone.
+   layout.js unhides the buttons; without JavaScript the cells stay empty white rectangles. */
+/* min-height keeps them as white rectangles, not a doubled line, when the buttons are hidden */
+.c-sw1, .c-sw2 { padding: 0; display: flex; min-height: 2.75rem; }
+.switch {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: calc(var(--pad) * .75) var(--pad);
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .16em;
+  text-align: left;
+  text-transform: uppercase;
+  overflow-wrap: anywhere; /* a narrow cell at a large text size */
+  cursor: pointer;
+}
+.switch[hidden] { display: none; }
+.switch::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  border: 3px solid currentColor;
+  forced-color-adjust: none; /* keep the filled square, the state, in forced colours */
+}
+.switch[aria-pressed="true"]::before { background: currentColor; }
+#layout-toggle[aria-pressed="true"] { background: var(--yellow); color: var(--on-accent); }
+#theme-toggle[aria-pressed="true"] { background: var(--blue); color: var(--on-accent); }
+.switch:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+/* inside the cell, so the black lines never hide it */
+.switch:focus-visible { outline: 3px solid currentColor; outline-offset: -.6rem; }
+
+/* ---------- plain layout ---------- */
+
+/* One reading column in DOM order: no colour fields, sentence-case headings, larger body text.
+   The heavy black lines stay as rules between sections, and the primaries as small squares. */
+[data-layout="plain"] body { background: var(--paper); font-size: 1.125rem; }
+
+[data-layout="plain"] .canvas {
+  display: block;
+  max-width: 44rem;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
+  background: none;
+}
+[data-layout="plain"] .field { display: none; }
+
+[data-layout="plain"] .cell {
+  padding: 2rem 0;
+  border-top: 6px solid var(--line);
+  background: none;
+}
+
+[data-layout="plain"] .c-name { display: flex; min-height: 0; border-top: 0; padding: 1.5rem 0 0; }
+[data-layout="plain"] h1 { font-size: min(2.5rem, 11vw); line-height: 1.05; letter-spacing: -.01em; }
+[data-layout="plain"] h1 br { display: none; }
+/* the grid's red, yellow and blue, as one ruled strip under the name */
+[data-layout="plain"] .c-name::after {
+  content: "";
+  display: block;
+  height: .9rem;
+  margin-top: 1.5rem;
+  background: linear-gradient(90deg,
+    var(--red) 0 46%, var(--line) 46% 48%,
+    var(--yellow) 48% 72%, var(--line) 72% 74%,
+    var(--blue) 74% 100%);
+}
+
+[data-layout="plain"] .c-nav { border-top: 0; padding: 1.25rem 0 .75rem; }
+
+/* the switches sit in a row under the nav, as plain controls: square and label, no colour fields */
+[data-layout="plain"] .switches { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-bottom: 1.5rem; }
+[data-layout="plain"] .c-sw1,
+[data-layout="plain"] .c-sw2 { border-top: 0; padding: 0; }
+[data-layout="plain"] .switch,
+[data-layout="plain"] #layout-toggle[aria-pressed="true"],
+[data-layout="plain"] #theme-toggle[aria-pressed="true"] {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: .95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-layout="plain"] .switch::before { width: .9em; height: .9em; border-width: 2px; }
+[data-layout="plain"] .switch:focus-visible { outline-offset: 3px; }
+[data-layout="plain"] .c-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
+[data-layout="plain"] .c-nav a {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+[data-layout="plain"] .label {
+  font-size: 1.5rem;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+/* inline rather than flex, so a long heading can still wrap at large text sizes */
+[data-layout="plain"] .label::before {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: .6em;
+  margin-right: .45em;
+  background: var(--ink);
+}
+[data-layout="plain"] .c-about .label::before,
+[data-layout="plain"] .c-skills .label::before { background: var(--red); }
+[data-layout="plain"] .c-wkh .label::before,
+[data-layout="plain"] .c-teach .label::before { background: var(--yellow); }
+[data-layout="plain"] .c-edu .label::before,
+[data-layout="plain"] .c-contact .label::before { background: var(--blue); }
+
+[data-layout="plain"] .lede { font-size: 1.25rem; }
+[data-layout="plain"] .c-about .lede { max-width: none; }
+
+/* the projects sit under one "Selected work" heading, split by thinner rules */
+[data-layout="plain"] .c-wkh { display: block; padding-bottom: 0; }
+[data-layout="plain"] .work { border-top-width: 2px; }
+[data-layout="plain"] .c-wkh + .work { border-top: 0; }
+[data-layout="plain"] .work h3 { font-size: 1.375rem; }
+[data-layout="plain"] .meta { font-size: .95rem; letter-spacing: 0; text-transform: none; }
+[data-layout="plain"] .links a { font-size: .95rem; letter-spacing: 0; text-transform: none; }
+
+[data-layout="plain"] .email { font-size: 1.5rem; }
+[data-layout="plain"] .c-foot { padding: 1.5rem 0 2rem; }
 
 /* ---------- accessibility modes ---------- */
 
@@ -304,4 +495,9 @@ a:focus-visible { background: var(--yellow); color: var(--on-accent); }
   .canvas { background: Canvas; }
   .cell { border: 3px solid CanvasText; }
   .field, .sq { forced-color-adjust: none; }
+  /* plain layout: keep only the rules between sections, not a box round each one */
+  [data-layout="plain"] .cell { border-inline: 0; border-bottom: 0; }
+  [data-layout="plain"] .label::before { forced-color-adjust: none; }
+  .switch::before { border-color: ButtonText; }
+  .switch[aria-pressed="true"]::before { background: ButtonText; }
 }

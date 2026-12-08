@@ -128,7 +128,7 @@ settings:
 |---|---|
 | Production branch | `main` |
 | Framework preset | None |
-| Build command | `bash scripts/build.sh` |
+| Build command | `[ -f scripts/build.sh ] \|\| exit 0; bash scripts/build.sh` |
 | Build output directory | `public` |
 
 `scripts/build.sh` installs the pinned Zola itself (the musl release from GitHub, checked against its sha256),
@@ -146,10 +146,6 @@ footnotes, canonical) stay on the preview.
   `*.samtee.pages.dev` preview behind Cloudflare Access. samtee.uk and `samtee.pages.dev` stay public.
 - Who may sign in is set in Cloudflare Zero Trust: the policy on the Access application for the previews, and
   the login methods (one-time email code, Google, GitHub) under Settings > Authentication.
-
-`.github/workflows/deploy.yml` is a manual fallback (`workflow_dispatch`) that builds with `scripts/build.sh`, as
-`main`, and uploads `public/` with Wrangler to the Pages project `samtee` (`pages deploy public
---project-name=samtee`). It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
 
 ## Notes
 

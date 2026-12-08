@@ -19,3 +19,7 @@ base CV, with no phone number or referee contact details. Rebuild with
 
 Forgejo repo has a push mirror to GitHub which then deploys the page to 
 cloudflare pages
+
+This branch is archived and only ever deployed as a preview, at `archive-zola.samtee.pages.dev`. The Pages build
+command runs `scripts/build.sh`, which installs the pinned Zola 0.20.0 (the version in `flake.lock`) and builds
+for the preview's own URL.

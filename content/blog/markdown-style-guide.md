@@ -13,7 +13,7 @@ site, but `nix run .` and branch previews include it. Use it to check the styles
 
 Paragraphs are set at 18px in a column about 65 characters wide. Inline elements: **bold**, *italic*,
 `inline code`, a [link to the home page](/), and an external link to
-[the Git server](https://git.samtee.party/sam-tee). Smart punctuation turns "quotes", -- dashes and ... into
+[the Git server](https://git.samtee.uk/sam-tee). Smart punctuation turns "quotes", -- dashes and ... into
 their typographic forms.
 
 ### A third-level heading

@@ -2,8 +2,8 @@
 Name: Sam Larcombe Tee
 Site: https://samtee.uk
 Contact: sl2110@cantab.ac.uk
-Git: https://git.samtee.party/sam-tee
-Source: https://git.samtee.party/sam-tee/site
+Git: https://git.samtee.uk/sam-tee
+Source: https://git.samtee.uk/sam-tee/site
 
 /* SITE */
 Standards: HTML, CSS

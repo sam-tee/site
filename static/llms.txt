@@ -18,10 +18,10 @@ Contact: sl2110@cantab.ac.uk.
 
 ## Selected work
 
-- [Part-to-whole registration of pre- and post-mortem MRI](https://git.samtee.party/sam-tee/reg-project): Master's project (2025–26) locating ~10 mm 7T post-mortem brain slabs within a patient's whole-brain clinical MRI, the first step towards aligning glioblastoma MRI with histology
-- [Multi-spin encoding for the Ising model](https://git.samtee.party/sam-tee/multi-spin-encoding): Monte Carlo simulation packing 16 spins into each 64-bit integer, with Metropolis and Wolff updates in up to seven dimensions, checked against Onsager's exact solution
-- [Laminar-to-turbulent flow transition](https://git.samtee.party/sam-tee/fluid-transition-review): research review of boundary-layer transition and two RANS transition models
-- [dendrix](https://git.samtee.party/sam-tee/dendrix): one Nix flake defining eight machines and more than 25 self-hosted services
+- [Part-to-whole registration of pre- and post-mortem MRI](https://git.samtee.uk/sam-tee/reg-project): Master's project (2025–26) locating ~10 mm 7T post-mortem brain slabs within a patient's whole-brain clinical MRI, the first step towards aligning glioblastoma MRI with histology
+- [Multi-spin encoding for the Ising model](https://git.samtee.uk/sam-tee/multi-spin-encoding): Monte Carlo simulation packing 16 spins into each 64-bit integer, with Metropolis and Wolff updates in up to seven dimensions, checked against Onsager's exact solution
+- [Laminar-to-turbulent flow transition](https://git.samtee.uk/sam-tee/fluid-transition-review): research review of boundary-layer transition and two RANS transition models
+- [dendrix](https://git.samtee.uk/sam-tee/dendrix): one Nix flake defining eight machines and more than 25 self-hosted services
 
 ## Teaching
 
@@ -31,4 +31,4 @@ Contact: sl2110@cantab.ac.uk.
 ## Contact
 
 - Email: sl2110@cantab.ac.uk
-- Git: https://git.samtee.party/sam-tee
+- Git: https://git.samtee.uk/sam-tee
